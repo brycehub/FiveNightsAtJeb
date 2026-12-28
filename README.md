@@ -1,0 +1,61 @@
+# Five Nights at Jeb
+
+A family restaurant for Kerbal Space Program. By day there's pizza, an arcade and a robot band. By night you're the guard, and the robots walk around. Wernher von Kerman built five of them, and they all came out looking like Jeb.
+
+You play it from the inside, in first person.
+
+## How to play
+
+1. Put **Jeb's Family Diner** (Utility tab) on the launch pad, or build it anywhere you like.
+2. Walk a kerbal in through the front door, or launch with somebody aboard and press C.
+3. Look around. Everything in the building does something when you click it.
+4. When you're ready, click the time clock in the security office. Your shift is from 12 AM to 6 AM, five nights.
+
+The Jebs want into the office. You have two doors, two hall lights, seventeen security cameras and one battery. All of it uses Electric Charge, and when that's gone, so are you.
+
+- **Bon Jeb** comes to the left door, **Chica Jeb** to the right one. Check the lights.
+- **Captain Crashbeard** lives in Crash Cove. If nobody watches him, he runs.
+- **Jebby** only moves in the dark, and he laughs when he does.
+- There is no Golden Jeb.
+- You may leave the office. There's a crank in the generator room and a spare battery in the supply closet. If they see you out there, run.
+
+If it goes wrong, you get the flight log, and you can revert to launch.
+
+| Key | |
+|---|---|
+| Left click or E | use, pick up, eat |
+| E while carrying something | put it down or throw it |
+| Q | cameras, in the office |
+| A and D | next camera |
+| L | flashlight |
+| W A S D, Space | walking (FreeIva), and the arcade machines |
+
+## Dependencies
+
+- [FreeIva](https://github.com/FirstPersonKSP/FreeIva/releases) for walking around, and [ModuleManager](https://github.com/sarbian/ModuleManager). Without them you play from the guard's chair.
+
+They aren't in the download.
+
+## Install
+
+You need KSP 1.12. Put the `FiveNightsAtJeb` folder into your game's `GameData`.
+
+`Settings.cfg` has the length of a night, the difficulty, the keys, and a switch for the flickering light in jumpscares.
+
+## Building it yourself
+
+```bash
+KSP="/path/to/Kerbal Space Program" ./build.sh
+```
+
+Needs Mono's C# compiler. The models, pictures, light and sounds are made by programs too: `Tools/make-all.sh`.
+
+## Credits and licence
+
+Inspired by Five Nights at Freddy's by Scott Cawthon. A fan's parody, not connected to him, Squad or Private Division. No sounds, pictures or models from either game are in here: the Jebs are dressed up from the kerbals in your own copy of KSP. The tune in the dark is by Georges Bizet.
+
+FreeIva is by pizzaoverhead, Icecovery and JonnyOThan.
+
+The idea is the author's. The code was written by Claude, Anthropic's AI model.
+
+[GPL version 2](LICENSE).

@@ -1,0 +1,5787 @@
+ROOM
+{
+	name = stage
+	label = Show Stage
+	box = -2.35,2.35,3.75,5.45
+	high = 1.75
+	floor = 0.22
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.6039,0.4392,1
+}
+ROOM
+{
+	name = dining
+	label = Dining Area
+	box = -3.55,3.55,-0.25,3.65
+	high = 1.75
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.5412,0.2902
+}
+ROOM
+{
+	name = backstage
+	label = Backstage
+	box = -5.95,-2.45,3.75,5.45
+	high = 1.3
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.2902,0.2196
+}
+ROOM
+{
+	name = restrooms
+	label = Restrooms
+	box = 2.45,5.95,3.75,5.45
+	high = 1.3
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.6039,1,0.7529
+}
+ROOM
+{
+	name = cove
+	label = Crash Cove
+	box = -5.95,-3.65,1.65,3.65
+	high = 1.35
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.6588,0.3765,1
+}
+ROOM
+{
+	name = lobby
+	label = Entrance
+	box = -5.95,-3.65,-0.25,1.55
+	high = 1.35
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.4353,0.6118,1
+}
+ROOM
+{
+	name = party
+	label = Party Room
+	box = 3.65,5.95,-0.25,3.65
+	high = 1.4
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.4353,0.6118,1
+}
+ROOM
+{
+	name = arcade
+	label = Arcade
+	box = -1.45,1.45,-3.05,-0.35
+	high = 1.35
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.3529,0.8392
+}
+ROOM
+{
+	name = office
+	label = Security Office
+	box = -1.45,1.45,-5.45,-3.15
+	high = 1.22
+	floor = 0
+	day = 1,0.9,0.72
+	night = 0.42,0.37,0.28
+	accent = 0.5608,0.7686,1
+}
+ROOM
+{
+	name = west
+	label = West Hall
+	box = -2.45,-1.55,-5.45,-0.35
+	high = 1.22
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.9412,0.8
+}
+ROOM
+{
+	name = east
+	label = East Hall
+	box = 1.55,2.45,-5.45,-0.35
+	high = 1.22
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.9412,0.8
+}
+ROOM
+{
+	name = supply
+	label = Supply Closet
+	box = -5.95,-2.55,-2.55,-0.35
+	high = 1.28
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.6902,0.3765
+}
+ROOM
+{
+	name = generator
+	label = Generator Room
+	box = -5.95,-2.55,-5.45,-2.65
+	high = 1.32
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 1,0.2275,0.1412
+}
+ROOM
+{
+	name = kitchen
+	label = Kitchen
+	box = 2.55,5.95,-2.85,-0.35
+	high = 1.32
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.749,0.8784,1
+}
+ROOM
+{
+	name = parts
+	label = Parts & Service
+	box = 2.55,5.95,-5.45,-2.95
+	high = 1.32
+	floor = 0
+	day = 1.02,0.94,0.8
+	night = 0.13,0.16,0.25
+	accent = 0.4549,1,0.6039
+}
+CAMERA
+{
+	id = 1A
+	label = Show Stage
+	room = dining
+	at = 0,1.5,2.45
+	look = 0,0.72,4.7
+	swing = 8
+}
+CAMERA
+{
+	id = 1B
+	label = Dining Area
+	room = dining
+	at = 3.42,1.5,3.55
+	look = -1.2,0.25,0.7
+	swing = 14
+}
+CAMERA
+{
+	id = 1C
+	label = Crash Cove
+	room = dining
+	at = -2,1.45,1.7
+	look = -4.6,0.55,2.75
+	swing = 8
+}
+CAMERA
+{
+	id = 2A
+	label = West Hall
+	room = west
+	at = -2,1.12,-0.42
+	look = -2,0.25,-3.6
+	swing = 6
+}
+CAMERA
+{
+	id = 2B
+	label = W. Hall Corner
+	room = west
+	at = -2.4,1.12,-5.4
+	look = -1.85,0.4,-3.9
+	swing = 10
+}
+CAMERA
+{
+	id = 3
+	label = Supply Closet
+	room = supply
+	at = -2.62,1.18,-2.45
+	look = -4.8,0.3,-1.1
+	swing = 14
+}
+CAMERA
+{
+	id = 4A
+	label = East Hall
+	room = east
+	at = 2,1.12,-0.42
+	look = 2,0.25,-3.6
+	swing = 6
+}
+CAMERA
+{
+	id = 4B
+	label = E. Hall Corner
+	room = east
+	at = 2.4,1.12,-5.4
+	look = 1.85,0.4,-3.9
+	swing = 10
+}
+CAMERA
+{
+	id = 5
+	label = Backstage
+	room = backstage
+	at = -2.52,1.2,3.85
+	look = -5,0.45,5
+	swing = 14
+}
+CAMERA
+{
+	id = 6
+	label = Kitchen
+	room = kitchen
+	at = 2.65,1.22,-0.45
+	look = 4.7,0.35,-1.9
+	swing = 14
+}
+CAMERA
+{
+	id = 7
+	label = Restrooms
+	room = restrooms
+	at = 2.55,1.2,5.35
+	look = 4.9,0.4,4.2
+	swing = 14
+}
+CAMERA
+{
+	id = 8
+	label = Entrance
+	room = lobby
+	at = -3.75,1.25,1.45
+	look = -5.4,0.35,0.3
+	swing = 14
+}
+CAMERA
+{
+	id = 9
+	label = Party Room
+	room = party
+	at = 5.85,1.3,-0.15
+	look = 4.5,0.3,2.2
+	swing = 14
+}
+CAMERA
+{
+	id = 10
+	label = Arcade
+	room = arcade
+	at = 1.35,1.25,-0.45
+	look = -0.4,0.35,-2.2
+	swing = 14
+}
+CAMERA
+{
+	id = 11
+	label = Generator Room
+	room = generator
+	at = -2.65,1.2,-2.75
+	look = -4.7,0.3,-4.5
+	swing = 14
+}
+CAMERA
+{
+	id = 12
+	label = Parts & Service
+	room = parts
+	at = 2.62,1.22,-3.02
+	look = 4.7,0.35,-4.6
+	swing = 14
+}
+CAMERA
+{
+	id = 13
+	label = Security Office
+	room = office
+	at = 1.36,1.12,-5.38
+	look = -0.3,0.3,-3.7
+	swing = 8
+}
+STAND
+{
+	room = stage
+	for = bon
+	at = -1.3,4.55
+	yaw = 0
+	pose = stage
+}
+STAND
+{
+	room = stage
+	for = jebby
+	at = 0,4.55
+	yaw = 0
+	pose = stage
+}
+STAND
+{
+	room = stage
+	for = chica
+	at = 1.3,4.55
+	yaw = 0
+	pose = stage
+}
+STAND
+{
+	room = cove
+	for = crash
+	at = -4.6,2.65
+	yaw = 270
+	pose = cove
+}
+STAND
+{
+	room = dining
+	for = any
+	at = -0.5,2.5
+	yaw = 160
+	pose = stare
+}
+STAND
+{
+	room = dining
+	for = any
+	at = 0.5,1.2
+	yaw = 200
+	pose = stand
+}
+STAND
+{
+	room = dining
+	for = any
+	at = -2.6,1
+	yaw = 230
+	pose = stare
+}
+STAND
+{
+	room = dining
+	for = any
+	at = 2.7,2.7
+	yaw = 200
+	pose = stand
+}
+STAND
+{
+	room = dining
+	for = any
+	at = 0,0.5
+	yaw = 215
+	pose = loom
+}
+STAND
+{
+	room = backstage
+	for = any
+	at = -3.2,4.1
+	yaw = 200
+	pose = loom
+}
+STAND
+{
+	room = backstage
+	for = any
+	at = -4.5,4.35
+	yaw = 290
+	pose = stare
+}
+STAND
+{
+	room = restrooms
+	for = any
+	at = 4.2,4.9
+	yaw = 60
+	pose = stare
+}
+STAND
+{
+	room = restrooms
+	for = any
+	at = 3.2,4.4
+	yaw = 40
+	pose = loom
+}
+STAND
+{
+	room = restrooms
+	for = any
+	at = 4.9,4.2
+	yaw = 80
+	pose = stand
+}
+STAND
+{
+	room = cove
+	for = any
+	at = -4.2,2.2
+	yaw = 250
+	pose = stand
+}
+STAND
+{
+	room = lobby
+	for = any
+	at = -4.9,0.6
+	yaw = 220
+	pose = stare
+}
+STAND
+{
+	room = lobby
+	for = any
+	at = -5.4,0.9
+	yaw = 240
+	pose = stand
+}
+STAND
+{
+	room = party
+	for = any
+	at = 3.95,2.5
+	yaw = 330
+	pose = stare
+}
+STAND
+{
+	room = party
+	for = any
+	at = 5.5,0.4
+	yaw = 0
+	pose = loom
+}
+STAND
+{
+	room = party
+	for = any
+	at = 4.7,0.5
+	yaw = 340
+	pose = stand
+}
+STAND
+{
+	room = arcade
+	for = any
+	at = -0.5,-1.6
+	yaw = 220
+	pose = stare
+}
+STAND
+{
+	room = arcade
+	for = any
+	at = 0.6,-1
+	yaw = 250
+	pose = loom
+}
+STAND
+{
+	room = arcade
+	for = any
+	at = 0.2,-2.1
+	yaw = 200
+	pose = stand
+}
+STAND
+{
+	room = west
+	for = any
+	at = -2,-1.4
+	yaw = 180
+	pose = stare
+}
+STAND
+{
+	room = west
+	for = any
+	at = -2,-2.9
+	yaw = 180
+	pose = stand
+}
+STAND
+{
+	room = east
+	for = any
+	at = 2,-1.4
+	yaw = 180
+	pose = stare
+}
+STAND
+{
+	room = east
+	for = any
+	at = 2,-2.9
+	yaw = 180
+	pose = stand
+}
+STAND
+{
+	room = supply
+	for = any
+	at = -4.4,-1.4
+	yaw = 270
+	pose = stare
+}
+STAND
+{
+	room = supply
+	for = any
+	at = -3.3,-1.5
+	yaw = 300
+	pose = loom
+}
+STAND
+{
+	room = generator
+	for = any
+	at = -4,-3.4
+	yaw = 330
+	pose = stare
+}
+STAND
+{
+	room = generator
+	for = any
+	at = -3.6,-4.4
+	yaw = 20
+	pose = stand
+}
+STAND
+{
+	room = kitchen
+	for = any
+	at = 3.2,-1.3
+	yaw = 20
+	pose = stare
+}
+STAND
+{
+	room = kitchen
+	for = any
+	at = 4.9,-1.2
+	yaw = 60
+	pose = loom
+}
+STAND
+{
+	room = kitchen
+	for = any
+	at = 4,-2.3
+	yaw = 40
+	pose = stand
+}
+STAND
+{
+	room = parts
+	for = any
+	at = 3.5,-4
+	yaw = 0
+	pose = stare
+}
+STAND
+{
+	room = parts
+	for = any
+	at = 3.2,-4.6
+	yaw = 20
+	pose = loom
+}
+STAND
+{
+	room = west
+	for = corner
+	at = -2.05,-4.95
+	yaw = 190
+	pose = corner
+}
+STAND
+{
+	room = east
+	for = corner
+	at = 2.05,-4.95
+	yaw = 170
+	pose = corner
+}
+STAND
+{
+	room = west
+	for = door
+	at = -1.86,-4.32
+	yaw = 270
+	pose = door
+}
+STAND
+{
+	room = east
+	for = door
+	at = 1.86,-4.32
+	yaw = 90
+	pose = door
+}
+STAND
+{
+	room = west
+	for = window
+	at = -1.8,-3.6
+	yaw = 270
+	pose = window
+}
+STAND
+{
+	room = east
+	for = window
+	at = 1.8,-3.6
+	yaw = 90
+	pose = window
+}
+STAND
+{
+	room = office
+	for = gold
+	at = 0.55,-5.1
+	yaw = 180
+	pose = slump
+}
+OPENING
+{
+	alongX = True
+	at = 0,3.7
+	wide = 4.5
+	low = 0.22
+	high = 1.42
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = -3,3.7
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -2.4,4.6
+	wide = 0.62
+	low = 0.22
+	high = 1.2
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = 3,3.7
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -3.6,2.65
+	wide = 1.5
+	low = 0
+	high = 1.15
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -3.6,0.65
+	wide = 1.2
+	low = 0
+	high = 1.12
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = 3.6,1.7
+	wide = 1.7
+	low = 0
+	high = 1.15
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = 0,-0.3
+	wide = 1.4
+	low = 0
+	high = 1.12
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = -2,-0.3
+	wide = 0.82
+	low = 0
+	high = 1.08
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = 2,-0.3
+	wide = 0.82
+	low = 0
+	high = 1.08
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = 3.05,-0.3
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = True
+	at = 4.85,-0.3
+	wide = 1.3
+	low = 0.42
+	high = 0.95
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = -2.5,-1.45
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -2.5,-3.4
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = 2.5,-1.6
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = 2.5,-3.5
+	wide = 0.64
+	low = 0
+	high = 1.06
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -1.5,-4.32
+	wide = 0.68
+	low = 0
+	high = 1.04
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -1.5,-3.6
+	wide = 0.5
+	low = 0.4
+	high = 0.84
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = 1.5,-4.32
+	wide = 0.68
+	low = 0
+	high = 1.04
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = 1.5,-3.6
+	wide = 0.5
+	low = 0.4
+	high = 0.84
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = -6,0.65
+	wide = 0.8
+	low = 0
+	high = 1.16
+	window = False
+}
+OPENING
+{
+	alongX = False
+	at = -6,-0.02
+	wide = 0.34
+	low = 0.45
+	high = 1
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = -6,1.32
+	wide = 0.34
+	low = 0.45
+	high = 1
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = 6,0.6
+	wide = 0.62
+	low = 0.45
+	high = 1.05
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = 6,1.7
+	wide = 0.62
+	low = 0.45
+	high = 1.05
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = 6,2.8
+	wide = 0.62
+	low = 0.45
+	high = 1.05
+	window = True
+}
+OPENING
+{
+	alongX = False
+	at = 6,-1.5
+	wide = 0.5
+	low = 0.62
+	high = 1.02
+	window = True
+}
+THING
+{
+	node = use_1_glow
+	kind = glow
+	label = Spotlight
+	room = stage
+	glow = spot1
+}
+THING
+{
+	node = use_2_glow
+	kind = glow
+	label = Spotlight
+	room = stage
+	glow = spot2
+}
+THING
+{
+	node = use_3_glow
+	kind = glow
+	label = Spotlight
+	room = stage
+	glow = spot3
+}
+THING
+{
+	node = use_4_ksppart
+	kind = ksppart
+	label = 
+	room = stage
+	part = solidBooster.v2,solidBooster.sm.v2,solidBooster
+	size = 1
+	sound = engine
+}
+THING
+{
+	node = use_5_ksppart
+	kind = ksppart
+	label = 
+	room = stage
+	part = solidBooster.v2,solidBooster.sm.v2,solidBooster
+	size = 1
+	sound = engine
+}
+THING
+{
+	node = use_6_poke
+	kind = poke
+	label = Speaker
+	room = stage
+	sound = thump
+}
+THING
+{
+	node = use_7_poke
+	kind = poke
+	label = Speaker
+	room = stage
+	sound = thump
+}
+THING
+{
+	node = use_8_poke
+	kind = poke
+	label = Microphone
+	room = stage
+	sound = feedback
+}
+THING
+{
+	node = use_9_poke
+	kind = poke
+	label = Drum
+	room = stage
+	sound = drum
+}
+THING
+{
+	node = use_10_poke
+	kind = poke
+	label = Cymbal
+	room = stage
+	sound = cymbal
+}
+THING
+{
+	node = use_11_poke
+	kind = poke
+	label = Cymbal
+	room = stage
+	sound = cymbal
+}
+THING
+{
+	node = use_12_curtain
+	kind = curtain
+	label = Curtain
+	room = stage
+	which = stage
+	wide = 5.2
+}
+THING
+{
+	node = use_13_curtain
+	kind = curtain
+	label = Curtain
+	room = stage
+	which = stage
+	wide = 5.2
+}
+THING
+{
+	node = use_14_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_15_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_16_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_17_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_18_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_19_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_20_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_21_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_22_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_23_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_24_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_25_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_26_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_27_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_28_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_29_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_30_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_31_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_32_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_33_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_34_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_35_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_36_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_37_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_38_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_39_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_40_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_41_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_42_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_43_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_44_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_45_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_46_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_47_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_48_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_49_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_50_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_51_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_52_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_53_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_54_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_55_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_56_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_57_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_58_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_59_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_60_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_61_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_62_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_63_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_64_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_65_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_66_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_67_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_68_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_69_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_70_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_71_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_72_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_73_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_74_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_75_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_76_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_77_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_78_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_79_loose
+	kind = loose
+	label = Party hat
+	room = dining
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_80_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_81_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_82_loose
+	kind = loose
+	label = Plate
+	room = dining
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_83_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = dining
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_84_loose
+	kind = loose
+	label = Pizza slice
+	room = dining
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_85_loose
+	kind = loose
+	label = Chair
+	room = dining
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_86_spin
+	kind = spin
+	label = Disco ball
+	room = dining
+	axis = 0,1,0
+	speed = 40
+	toggle = 1
+}
+THING
+{
+	node = use_87_poster
+	kind = poster
+	label = Poster of Jebby
+	room = dining
+	pic = poster_jebby
+}
+THING
+{
+	node = use_88_poster
+	kind = poster
+	label = Drawing
+	room = dining
+	pic = draw2
+}
+THING
+{
+	node = use_89_poster
+	kind = poster
+	label = Poster of the band
+	room = dining
+	pic = poster_show
+}
+THING
+{
+	node = use_90_poster
+	kind = poster
+	label = Poster of Chica Jeb
+	room = dining
+	pic = poster_chica
+}
+THING
+{
+	node = use_91_poster
+	kind = poster
+	label = Poster of Bon Jeb
+	room = dining
+	pic = poster_bonjeb
+}
+THING
+{
+	node = use_92_poster
+	kind = poster
+	label = Drawing
+	room = dining
+	pic = draw1
+}
+THING
+{
+	node = use_93_poster
+	kind = poster
+	label = Drawing
+	room = dining
+	pic = draw3
+}
+THING
+{
+	node = use_94_clock
+	kind = clock
+	label = Clock
+	room = dining
+}
+THING
+{
+	node = use_95_glow
+	kind = glow
+	label = Exit sign
+	room = dining
+	glow = exit
+}
+THING
+{
+	node = use_96_glow
+	kind = glow
+	label = Exit sign
+	room = dining
+	glow = exit
+}
+THING
+{
+	node = use_97_glow
+	kind = glow
+	label = Exit sign
+	room = dining
+	glow = exit
+}
+THING
+{
+	node = use_98_switch
+	kind = switch
+	label = Light switch
+	room = dining
+	room = dining
+}
+THING
+{
+	node = use_99_jukebox
+	kind = jukebox
+	label = Jukebox
+	room = dining
+}
+THING
+{
+	node = use_100_dispense
+	kind = dispense
+	label = Snack machine
+	room = dining
+	what = snack
+	from = -0.05,0.1,-0.3
+}
+THING
+{
+	node = use_101_hinge
+	kind = hinge
+	label = Trash can
+	room = dining
+	turn = -75,0,0
+	sound = metal
+}
+THING
+{
+	node = use_102_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_103_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_104_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_105_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_106_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_107_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_108_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_109_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_110_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_111_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_112_balloon
+	kind = balloon
+	label = Balloon
+	room = dining
+}
+THING
+{
+	node = use_113_hinge
+	kind = hinge
+	label = Vent
+	room = dining
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_114_button
+	kind = button
+	label = Start the show
+	room = dining
+	event = show
+}
+THING
+{
+	node = use_115_loose
+	kind = loose
+	label = Box
+	room = backstage
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_116_loose
+	kind = loose
+	label = Box
+	room = backstage
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_117_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = backstage
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_118_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = backstage
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_119_head
+	kind = head
+	label = Chica Jeb's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_120_head
+	kind = head
+	label = Jeb's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_121_head
+	kind = head
+	label = Crashbeard's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_122_head
+	kind = head
+	label = Jebby's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_123_head
+	kind = head
+	label = Crashbeard's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_124_head
+	kind = head
+	label = Jebby's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_125_head
+	kind = head
+	label = Bon Jeb's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_126_head
+	kind = head
+	label = Chica Jeb's spare head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_127_poke
+	kind = poke
+	label = Suit without a head
+	room = backstage
+	sound = servo
+}
+THING
+{
+	node = use_128_loose
+	kind = loose
+	label = Wrench
+	room = backstage
+	sound = metal
+	mass = 0.5
+}
+THING
+{
+	node = use_129_loose
+	kind = loose
+	label = Screwdriver
+	room = backstage
+	sound = metal
+	mass = 0.2
+}
+THING
+{
+	node = use_130_read
+	kind = read
+	label = Wernher's notes
+	room = backstage
+	title = Wernher's notes
+	line = Tuesday: Jebby's left eye keeps following me.
+	line = Wednesday: took the batteries out. He still waved.
+	line = Thursday: he asked for more boosters. He has no voice box.
+	line = Friday: I am a rocket scientist. I am not coming in on Friday.
+	line =    Wernher von Kerman
+}
+THING
+{
+	node = use_131_loose
+	kind = loose
+	label = Helmet
+	room = backstage
+	sound = helmet
+	mass = 0.6
+	wear = 1
+}
+THING
+{
+	node = use_132_poster
+	kind = poster
+	label = Whiteboard
+	room = backstage
+	pic = whiteboard
+}
+THING
+{
+	node = use_133_poster
+	kind = poster
+	label = Safety rules
+	room = backstage
+	pic = poster_rules
+}
+THING
+{
+	node = use_134_switch
+	kind = switch
+	label = Light switch
+	room = backstage
+	room = backstage
+}
+THING
+{
+	node = use_135_loose
+	kind = loose
+	label = Crate
+	room = backstage
+	sound = wood
+	mass = 1.2
+}
+THING
+{
+	node = use_136_hinge
+	kind = hinge
+	label = Trash can
+	room = backstage
+	turn = -75,0,0
+	sound = metal
+}
+THING
+{
+	node = use_137_poke
+	kind = poke
+	label = Hook
+	room = backstage
+	sound = chain
+	swing = 1
+}
+THING
+{
+	node = use_138_hinge
+	kind = hinge
+	label = Toilet seat
+	room = restrooms
+	turn = -100,0,0
+	sound = lid
+}
+THING
+{
+	node = use_139_flush
+	kind = flush
+	label = Flush
+	room = restrooms
+}
+THING
+{
+	node = use_140_spin
+	kind = spin
+	label = Toilet paper
+	room = restrooms
+	axis = 0,1,0
+	speed = 700
+	sound = paper
+}
+THING
+{
+	node = use_141_hinge
+	kind = hinge
+	label = Stall
+	room = restrooms
+	turn = 0,-92,0
+	sound = lid
+	ajar = 0.25
+}
+THING
+{
+	node = use_142_hinge
+	kind = hinge
+	label = Toilet seat
+	room = restrooms
+	turn = -100,0,0
+	sound = lid
+}
+THING
+{
+	node = use_143_flush
+	kind = flush
+	label = Flush
+	room = restrooms
+}
+THING
+{
+	node = use_144_spin
+	kind = spin
+	label = Toilet paper
+	room = restrooms
+	axis = 0,1,0
+	speed = 700
+	sound = paper
+}
+THING
+{
+	node = use_145_hinge
+	kind = hinge
+	label = Stall
+	room = restrooms
+	turn = 0,-92,0
+	sound = lid
+	ajar = 0
+}
+THING
+{
+	node = use_146_tap
+	kind = tap
+	label = Tap
+	room = restrooms
+	water = -0.05,0.045,-0.07,0.11
+}
+THING
+{
+	node = use_147_mirror
+	kind = mirror
+	label = Mirror
+	room = restrooms
+}
+THING
+{
+	node = use_148_tap
+	kind = tap
+	label = Tap
+	room = restrooms
+	water = -0.05,0.045,-0.07,0.11
+}
+THING
+{
+	node = use_149_mirror
+	kind = mirror
+	label = Mirror
+	room = restrooms
+}
+THING
+{
+	node = use_150_poke
+	kind = poke
+	label = Hand dryer
+	room = restrooms
+	sound = dryer
+}
+THING
+{
+	node = use_151_loose
+	kind = loose
+	label = Wet floor sign
+	room = restrooms
+	sound = plastic
+	mass = 0.5
+}
+THING
+{
+	node = use_152_loose
+	kind = loose
+	label = Bucket
+	room = restrooms
+	sound = can
+	mass = 0.4
+	wear = 1
+}
+THING
+{
+	node = use_153_poke
+	kind = poke
+	label = Mop
+	room = restrooms
+	sound = wood
+}
+THING
+{
+	node = use_154_poster
+	kind = poster
+	label = Safety rules
+	room = restrooms
+	pic = poster_rules
+}
+THING
+{
+	node = use_155_switch
+	kind = switch
+	label = Light switch
+	room = restrooms
+	room = restrooms
+}
+THING
+{
+	node = use_156_hinge
+	kind = hinge
+	label = Trash can
+	room = restrooms
+	turn = -75,0,0
+	sound = metal
+}
+THING
+{
+	node = use_157_hinge
+	kind = hinge
+	label = Vent
+	room = restrooms
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_158_poster
+	kind = poster
+	label = Missing: Dres
+	room = restrooms
+	pic = poster_dres
+}
+THING
+{
+	node = use_159_poster
+	kind = poster
+	label = Sign
+	room = restrooms
+	pic = sign_wc1
+}
+THING
+{
+	node = use_160_poster
+	kind = poster
+	label = Sign
+	room = restrooms
+	pic = sign_wc2
+}
+THING
+{
+	node = use_161_spin
+	kind = spin
+	label = Ship's wheel
+	room = cove
+	axis = 0,0,1
+	speed = 260
+	sound = creak
+}
+THING
+{
+	node = use_162_hinge
+	kind = hinge
+	label = Treasure chest
+	room = cove
+	turn = 95,0,0
+	sound = creak
+}
+THING
+{
+	node = use_163_ksppart
+	kind = ksppart
+	label = 
+	room = cove
+	part = mk1pod.v2,mk1pod
+	size = 0.72
+	sound = metal
+}
+THING
+{
+	node = use_164_ksppart
+	kind = ksppart
+	label = 
+	room = cove
+	part = parachuteSingle
+	size = 0.22
+	sound = metal
+}
+THING
+{
+	node = use_165_ksppart
+	kind = ksppart
+	label = 
+	room = cove
+	part = noseCone
+	size = 0.26
+	sound = metal
+}
+THING
+{
+	node = use_166_poke
+	kind = poke
+	label = Barrel of fuel
+	room = cove
+	sound = barrel
+}
+THING
+{
+	node = use_167_poster
+	kind = poster
+	label = Drawing
+	room = cove
+	pic = draw4
+}
+THING
+{
+	node = use_168_poster
+	kind = poster
+	label = Moar boosters
+	room = cove
+	pic = poster_boosters
+}
+THING
+{
+	node = use_169_switch
+	kind = switch
+	label = Light switch
+	room = cove
+	room = cove
+}
+THING
+{
+	node = use_170_loose
+	kind = loose
+	label = Cannonball
+	room = cove
+	sound = ball
+	mass = 0.15
+	ball = 0.03
+}
+THING
+{
+	node = use_171_loose
+	kind = loose
+	label = Cannonball
+	room = cove
+	sound = ball
+	mass = 0.15
+	ball = 0.03
+}
+THING
+{
+	node = use_172_loose
+	kind = loose
+	label = Cannonball
+	room = cove
+	sound = ball
+	mass = 0.15
+	ball = 0.03
+}
+THING
+{
+	node = use_173_curtain
+	kind = curtain
+	label = Curtain of Crash Cove
+	room = cove
+	which = cove1
+}
+THING
+{
+	node = use_174_curtain
+	kind = curtain
+	label = Curtain of Crash Cove
+	room = cove
+	which = cove2
+}
+THING
+{
+	node = use_175_loose
+	kind = loose
+	label = Out of order sign
+	room = dining
+	sound = wood
+	mass = 0.6
+}
+THING
+{
+	node = use_176_shutter
+	kind = shutter
+	label = Shutter
+	room = lobby
+	drop = 0.55
+}
+THING
+{
+	node = use_177_shutter
+	kind = shutter
+	label = Shutter
+	room = lobby
+	drop = 0.55
+}
+THING
+{
+	node = use_178_glow
+	kind = glow
+	label = Exit sign
+	room = lobby
+	glow = exit
+}
+THING
+{
+	node = use_179_clock
+	kind = clock
+	label = Clock
+	room = lobby
+}
+THING
+{
+	node = use_180_switch
+	kind = switch
+	label = Light switch
+	room = lobby
+	room = lobby
+}
+THING
+{
+	node = use_181_exit
+	kind = exit
+	label = Front door
+	room = lobby
+}
+THING
+{
+	node = use_182_hinge
+	kind = hinge
+	label = Cash register
+	room = lobby
+	move = 0,0,-0.13
+	sound = till
+}
+THING
+{
+	node = use_183_poke
+	kind = poke
+	label = Bell
+	room = lobby
+	sound = bell
+}
+THING
+{
+	node = use_184_read
+	kind = read
+	label = Guest book
+	room = lobby
+	title = Guest book
+	line = "Lovely evening. The one with the hat never blinks."   Bill Kerman
+	line = "My helmet is gone and so is Bob."   Val
+	line = "Pizza was fine. Something in the kitchen kept humming."   Gus, engineering
+	line = "Great PR! Nobody screamed until dessert."   Walt
+	line = "DO NOT LET THEM IN"   the last night guard
+}
+THING
+{
+	node = use_185_poster
+	kind = poster
+	label = Menu
+	room = lobby
+	pic = menu
+}
+THING
+{
+	node = use_186_poster
+	kind = poster
+	label = Newspaper
+	room = lobby
+	pic = news
+}
+THING
+{
+	node = use_187_poster
+	kind = poster
+	label = Poster of Jebby
+	room = lobby
+	pic = poster_jebby
+}
+THING
+{
+	node = use_188_spray
+	kind = spray
+	label = Fire extinguisher
+	room = lobby
+}
+THING
+{
+	node = use_189_poke
+	kind = poke
+	label = Plant
+	room = lobby
+	sound = leaves
+}
+THING
+{
+	node = use_190_loose
+	kind = loose
+	label = Jeb plush
+	room = lobby
+	sound = squeak
+	mass = 0.12
+	toy = face_jeb
+}
+THING
+{
+	node = use_191_poster
+	kind = poster
+	label = Mission patch
+	room = lobby
+	pic = patch
+}
+THING
+{
+	node = use_192_loose
+	kind = loose
+	label = Helmet
+	room = lobby
+	sound = helmet
+	mass = 0.6
+	wear = 1
+}
+THING
+{
+	node = use_193_ksppart
+	kind = ksppart
+	label = 
+	room = lobby
+	part = seatExternalCmd
+	size = 0.42
+	sound = metal
+}
+THING
+{
+	node = use_194_shutter
+	kind = shutter
+	label = Shutter
+	room = party
+	drop = 0.6
+}
+THING
+{
+	node = use_195_shutter
+	kind = shutter
+	label = Shutter
+	room = party
+	drop = 0.6
+}
+THING
+{
+	node = use_196_shutter
+	kind = shutter
+	label = Shutter
+	room = party
+	drop = 0.6
+}
+THING
+{
+	node = use_197_switch
+	kind = switch
+	label = Light switch
+	room = party
+	room = party
+}
+THING
+{
+	node = use_198_cake
+	kind = cake
+	label = Birthday cake
+	room = party
+}
+THING
+{
+	node = use_199_loose
+	kind = loose
+	label = Plate
+	room = party
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_200_loose
+	kind = loose
+	label = Party hat
+	room = party
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_201_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = party
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_202_loose
+	kind = loose
+	label = Chair
+	room = party
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_203_loose
+	kind = loose
+	label = Plate
+	room = party
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_204_loose
+	kind = loose
+	label = Party hat
+	room = party
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_205_loose
+	kind = loose
+	label = Plate
+	room = party
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_206_loose
+	kind = loose
+	label = Party hat
+	room = party
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_207_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = party
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_208_loose
+	kind = loose
+	label = Chair
+	room = party
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_209_loose
+	kind = loose
+	label = Plate
+	room = party
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_210_loose
+	kind = loose
+	label = Party hat
+	room = party
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_211_loose
+	kind = loose
+	label = Plate
+	room = party
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_212_loose
+	kind = loose
+	label = Party hat
+	room = party
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_213_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = party
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_214_loose
+	kind = loose
+	label = Chair
+	room = party
+	sound = chair
+	mass = 1.0
+}
+THING
+{
+	node = use_215_loose
+	kind = loose
+	label = Plate
+	room = party
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_216_loose
+	kind = loose
+	label = Party hat
+	room = party
+	sound = paper
+	mass = 0.05
+	wear = 1
+}
+THING
+{
+	node = use_217_present
+	kind = present
+	label = Present
+	room = party
+	turn = 100,0,0
+	which = 0
+	deep = 0.182
+}
+THING
+{
+	node = use_218_present
+	kind = present
+	label = Present
+	room = party
+	turn = 100,0,0
+	which = 1
+	deep = 0.168
+}
+THING
+{
+	node = use_219_present
+	kind = present
+	label = Present
+	room = party
+	turn = 100,0,0
+	which = 2
+	deep = 0.14
+}
+THING
+{
+	node = use_220_pinata
+	kind = pinata
+	label = Piñata
+	room = party
+}
+THING
+{
+	node = use_221_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_222_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_223_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_224_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_225_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_226_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_227_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_228_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_229_balloon
+	kind = balloon
+	label = Balloon
+	room = party
+}
+THING
+{
+	node = use_230_poster
+	kind = poster
+	label = Drawing
+	room = party
+	pic = draw5
+}
+THING
+{
+	node = use_231_poster
+	kind = poster
+	label = Drawing
+	room = party
+	pic = draw6
+	creepy = 1
+}
+THING
+{
+	node = use_232_poster
+	kind = poster
+	label = Poster of Bon Jeb
+	room = party
+	pic = poster_bonjeb
+}
+THING
+{
+	node = use_233_loose
+	kind = loose
+	label = Kickball
+	room = party
+	sound = ball
+	mass = 0.15
+	ball = 0.055
+}
+THING
+{
+	node = use_234_arcade
+	kind = arcade
+	label = Mun Lander
+	room = arcade
+	game = lander
+}
+THING
+{
+	node = use_235_arcade
+	kind = arcade
+	label = Debris!
+	room = arcade
+	game = dodge
+}
+THING
+{
+	node = use_236_arcade
+	kind = arcade
+	label = Kraken!
+	room = arcade
+	game = whack
+}
+THING
+{
+	node = use_237_dispense
+	kind = dispense
+	label = Gumball machine
+	room = arcade
+	what = gumball
+	from = 0,0.02,-0.1
+}
+THING
+{
+	node = use_238_loose
+	kind = loose
+	label = Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jeb
+}
+THING
+{
+	node = use_239_loose
+	kind = loose
+	label = Jebby plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jebby
+}
+THING
+{
+	node = use_240_loose
+	kind = loose
+	label = Bon Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_bon
+}
+THING
+{
+	node = use_241_read
+	kind = read
+	label = Prize list
+	room = arcade
+	title = Prize list
+	line = 1 ticket: a gumball. It's old.
+	line = 10 tickets: a plush Jeb
+	line = 100 tickets: a bigger plush Jeb
+	line = 1000 tickets: he goes home with you
+	line = He goes home with you either way.
+}
+THING
+{
+	node = use_242_loose
+	kind = loose
+	label = Box
+	room = arcade
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_243_loose
+	kind = loose
+	label = Box
+	room = arcade
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_244_loose
+	kind = loose
+	label = Bon Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_bon
+}
+THING
+{
+	node = use_245_loose
+	kind = loose
+	label = Chica Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_chica
+}
+THING
+{
+	node = use_246_loose
+	kind = loose
+	label = Crashbeard plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_crash
+}
+THING
+{
+	node = use_247_loose
+	kind = loose
+	label = Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jeb
+}
+THING
+{
+	node = use_248_loose
+	kind = loose
+	label = Jebby plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jebby
+}
+THING
+{
+	node = use_249_loose
+	kind = loose
+	label = Bon Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_bon
+}
+THING
+{
+	node = use_250_loose
+	kind = loose
+	label = Chica Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_chica
+}
+THING
+{
+	node = use_251_loose
+	kind = loose
+	label = Crashbeard plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_crash
+}
+THING
+{
+	node = use_252_loose
+	kind = loose
+	label = Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jeb
+}
+THING
+{
+	node = use_253_loose
+	kind = loose
+	label = Jebby plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jebby
+}
+THING
+{
+	node = use_254_loose
+	kind = loose
+	label = Bon Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_bon
+}
+THING
+{
+	node = use_255_loose
+	kind = loose
+	label = Chica Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_chica
+}
+THING
+{
+	node = use_256_loose
+	kind = loose
+	label = Crashbeard plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_crash
+}
+THING
+{
+	node = use_257_loose
+	kind = loose
+	label = Jeb plush
+	room = arcade
+	sound = squeak
+	mass = 0.12
+	toy = face_jeb
+}
+THING
+{
+	node = use_258_poster
+	kind = poster
+	label = Poster of Chica Jeb
+	room = arcade
+	pic = poster_chica
+}
+THING
+{
+	node = use_259_poster
+	kind = poster
+	label = Photo
+	room = arcade
+	pic = photo1
+}
+THING
+{
+	node = use_260_switch
+	kind = switch
+	label = Light switch
+	room = arcade
+	room = arcade
+}
+THING
+{
+	node = use_261_hinge
+	kind = hinge
+	label = Trash can
+	room = arcade
+	turn = -75,0,0
+	sound = metal
+}
+THING
+{
+	node = use_262_loose
+	kind = loose
+	label = Ball
+	room = arcade
+	sound = ball
+	mass = 0.15
+	ball = 0.05
+}
+THING
+{
+	node = use_263_shield
+	kind = shield
+	label = Left door
+	room = office
+	side = west
+	rise = 1.05
+}
+THING
+{
+	node = use_264_doorbutton
+	kind = doorbutton
+	label = Left door
+	room = office
+	side = west
+}
+THING
+{
+	node = use_265_lightbutton
+	kind = lightbutton
+	label = Left light
+	room = office
+	side = west
+}
+THING
+{
+	node = use_266_shield
+	kind = shield
+	label = Right door
+	room = office
+	side = east
+	rise = 1.05
+}
+THING
+{
+	node = use_267_doorbutton
+	kind = doorbutton
+	label = Right door
+	room = office
+	side = east
+}
+THING
+{
+	node = use_268_lightbutton
+	kind = lightbutton
+	label = Right light
+	room = office
+	side = east
+}
+THING
+{
+	node = use_269_hinge
+	kind = hinge
+	label = Drawer
+	room = office
+	move = 0,0,-0.22
+	sound = drawer
+}
+THING
+{
+	node = use_270_hinge
+	kind = hinge
+	label = Drawer
+	room = office
+	move = 0,0,-0.22
+	sound = drawer
+}
+THING
+{
+	node = use_271_hinge
+	kind = hinge
+	label = Drawer
+	room = office
+	move = 0,0,-0.22
+	sound = drawer
+}
+THING
+{
+	node = use_272_hinge
+	kind = hinge
+	label = Drawer
+	room = office
+	move = 0,0,-0.22
+	sound = drawer
+}
+THING
+{
+	node = use_273_monitor
+	kind = monitor
+	label = Cameras
+	room = office
+}
+THING
+{
+	node = use_274_read
+	kind = read
+	label = Computer
+	room = office
+	title = KerbOS mail
+	line = From: Mortimer Kerman, finance. To: night guard.
+	line = The performers walk around at night. Their servos lock up otherwise.
+	line = They can't see in the dark, but they can hear you think.
+	line = Doors use Electric Charge. So do lights and cameras. You have one battery.
+	line = There is a crank in the generator room, if you're brave.
+}
+THING
+{
+	node = use_275_fan
+	kind = fan
+	label = Fan
+	room = office
+}
+THING
+{
+	node = use_276_phone
+	kind = phone
+	label = Phone
+	room = office
+}
+THING
+{
+	node = use_277_glowlamp
+	kind = glowlamp
+	label = Desk lamp
+	room = office
+	glow = desklamp
+}
+THING
+{
+	node = use_278_poke
+	kind = poke
+	label = Cupcake
+	room = office
+	sound = squeak
+}
+THING
+{
+	node = use_279_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = office
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_280_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = office
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_281_loose
+	kind = loose
+	label = Snacks
+	room = office
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_282_loose
+	kind = loose
+	label = Crumpled paper
+	room = office
+	sound = paper
+	mass = 0.02
+	ball = 0.014
+}
+THING
+{
+	node = use_283_read
+	kind = read
+	label = Note from the last guard
+	room = office
+	title = Note from the last guard
+	line = Left door: Bon Jeb. Right door: Chica Jeb.
+	line = Look at Crash Cove often, or the captain comes running down the west hall.
+	line = Jebby only moves in the dark. When he laughs, he's closer.
+	line = If the poster changes: camera up, right away.
+	line = Whatever you do, don't
+}
+THING
+{
+	node = use_284_timeclock
+	kind = timeclock
+	label = Time clock
+	room = office
+}
+THING
+{
+	node = use_285_poster
+	kind = poster
+	label = Poster
+	room = office
+	pic = poster_jebby
+	swap = poster_it
+}
+THING
+{
+	node = use_286_poster
+	kind = poster
+	label = Calendar
+	room = office
+	pic = calendar
+}
+THING
+{
+	node = use_287_poster
+	kind = poster
+	label = Employee of the month
+	room = office
+	pic = photo3
+}
+THING
+{
+	node = use_288_clock
+	kind = clock
+	label = Clock
+	room = office
+}
+THING
+{
+	node = use_289_poster
+	kind = poster
+	label = Newspaper
+	room = office
+	pic = news
+}
+THING
+{
+	node = use_290_abort
+	kind = abort
+	label = ABORT
+	room = office
+}
+THING
+{
+	node = use_291_stage
+	kind = stage
+	label = Stage
+	room = office
+}
+THING
+{
+	node = use_292_read
+	kind = read
+	label = Flight plan
+	room = office
+	title = Flight plan: Five Nights at Jeb
+	line = T+0:00   Punch in. Gene calls.
+	line = T+1:00   1 AM. Crew complains about noises.
+	line = T+3:00   3 AM. Staging sequence of the left door.
+	line = T+5:00   5 AM. Please don't look behind you.
+	line = T+6:00   6 AM. Recovery of vessel. Expected: 100%, minus the guard.
+}
+THING
+{
+	node = use_293_poster
+	kind = poster
+	label = Check yo' staging!
+	room = office
+	pic = poster_staging
+}
+THING
+{
+	node = use_294_switch
+	kind = switch
+	label = Light switch
+	room = office
+	room = office
+}
+THING
+{
+	node = use_295_hinge
+	kind = hinge
+	label = Vent
+	room = office
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_296_hinge
+	kind = hinge
+	label = Trash can
+	room = office
+	turn = -75,0,0
+	sound = metal
+}
+THING
+{
+	node = use_297_gauge
+	kind = gauge
+	label = Power
+	room = office
+}
+THING
+{
+	node = use_298_hinge
+	kind = hinge
+	label = Locker
+	room = office
+	turn = 0,105,0
+	sound = metal
+}
+THING
+{
+	node = use_299_loose
+	kind = loose
+	label = Jebby plush
+	room = office
+	sound = squeak
+	mass = 0.12
+	toy = face_jebby
+}
+THING
+{
+	node = use_300_poster
+	kind = poster
+	label = Poster of the band
+	room = west
+	pic = poster_show
+}
+THING
+{
+	node = use_301_poster
+	kind = poster
+	label = Drawing
+	room = west
+	pic = draw1
+}
+THING
+{
+	node = use_302_poster
+	kind = poster
+	label = Drawing
+	room = west
+	pic = draw4
+}
+THING
+{
+	node = use_303_poster
+	kind = poster
+	label = Drawing
+	room = west
+	pic = draw6
+	creepy = 1
+}
+THING
+{
+	node = use_304_poster
+	kind = poster
+	label = Poster of Bon Jeb
+	room = west
+	pic = poster_bonjeb
+}
+THING
+{
+	node = use_305_poster
+	kind = poster
+	label = Kerman's Junkyard
+	room = west
+	pic = ag_junkyard
+}
+THING
+{
+	node = use_306_poster
+	kind = poster
+	label = Poster
+	room = west
+	pic = poster_jebby
+	swap = poster_it
+}
+THING
+{
+	node = use_307_hinge
+	kind = hinge
+	label = Vent
+	room = west
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_308_switch
+	kind = switch
+	label = Light switch
+	room = west
+	room = west
+}
+THING
+{
+	node = use_309_poster
+	kind = poster
+	label = Photo
+	room = west
+	pic = photo2
+}
+THING
+{
+	node = use_310_poke
+	kind = poke
+	label = Loose cable
+	room = west
+	sound = spark
+	swing = 1
+}
+THING
+{
+	node = use_311_poster
+	kind = poster
+	label = Poster of Chica Jeb
+	room = east
+	pic = poster_chica
+}
+THING
+{
+	node = use_312_poster
+	kind = poster
+	label = Drawing
+	room = east
+	pic = draw2
+}
+THING
+{
+	node = use_313_poster
+	kind = poster
+	label = Drawing
+	room = east
+	pic = draw3
+}
+THING
+{
+	node = use_314_poster
+	kind = poster
+	label = Drawing
+	room = east
+	pic = draw5
+}
+THING
+{
+	node = use_315_poster
+	kind = poster
+	label = Check yo' staging!
+	room = east
+	pic = poster_staging
+}
+THING
+{
+	node = use_316_poster
+	kind = poster
+	label = Newspaper
+	room = east
+	pic = news
+}
+THING
+{
+	node = use_317_hinge
+	kind = hinge
+	label = Vent
+	room = east
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_318_switch
+	kind = switch
+	label = Light switch
+	room = east
+	room = east
+}
+THING
+{
+	node = use_319_poster
+	kind = poster
+	label = Photo
+	room = east
+	pic = photo1
+}
+THING
+{
+	node = use_320_poster
+	kind = poster
+	label = Probodobodyne
+	room = east
+	pic = ag_probo
+}
+THING
+{
+	node = use_321_poster
+	kind = poster
+	label = First aid
+	room = east
+	pic = firstaid
+}
+THING
+{
+	node = use_322_poke
+	kind = poke
+	label = Loose cable
+	room = east
+	sound = spark
+	swing = 1
+}
+THING
+{
+	node = use_323_switch
+	kind = switch
+	label = Light switch
+	room = supply
+	room = supply
+}
+THING
+{
+	node = use_324_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_325_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_326_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_327_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_328_loose
+	kind = loose
+	label = Paint
+	room = supply
+	sound = can
+	mass = 0.6
+}
+THING
+{
+	node = use_329_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_330_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_331_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_332_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_333_loose
+	kind = loose
+	label = Paint
+	room = supply
+	sound = can
+	mass = 0.6
+}
+THING
+{
+	node = use_334_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_335_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_336_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_337_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_338_loose
+	kind = loose
+	label = Paint
+	room = supply
+	sound = can
+	mass = 0.6
+}
+THING
+{
+	node = use_339_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_340_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_341_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_342_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_343_loose
+	kind = loose
+	label = Paint
+	room = supply
+	sound = can
+	mass = 0.6
+}
+THING
+{
+	node = use_344_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_345_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_346_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_347_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = supply
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_348_loose
+	kind = loose
+	label = Paint
+	room = supply
+	sound = can
+	mass = 0.6
+}
+THING
+{
+	node = use_349_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_350_loose
+	kind = loose
+	label = Box
+	room = supply
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_351_loose
+	kind = loose
+	label = Light bulb
+	room = supply
+	sound = glass
+	mass = 0.04
+	breaks = 1
+}
+THING
+{
+	node = use_352_loose
+	kind = loose
+	label = Snacks
+	room = supply
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_353_loose
+	kind = loose
+	label = Light bulb
+	room = supply
+	sound = glass
+	mass = 0.04
+	breaks = 1
+}
+THING
+{
+	node = use_354_loose
+	kind = loose
+	label = Snacks
+	room = supply
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_355_loose
+	kind = loose
+	label = Light bulb
+	room = supply
+	sound = glass
+	mass = 0.04
+	breaks = 1
+}
+THING
+{
+	node = use_356_loose
+	kind = loose
+	label = Snacks
+	room = supply
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_357_loose
+	kind = loose
+	label = Light bulb
+	room = supply
+	sound = glass
+	mass = 0.04
+	breaks = 1
+}
+THING
+{
+	node = use_358_loose
+	kind = loose
+	label = Snacks
+	room = supply
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_359_loose
+	kind = loose
+	label = Light bulb
+	room = supply
+	sound = glass
+	mass = 0.04
+	breaks = 1
+}
+THING
+{
+	node = use_360_poke
+	kind = poke
+	label = Water heater
+	room = supply
+	sound = barrel
+}
+THING
+{
+	node = use_361_valve
+	kind = valve
+	label = Valve
+	room = supply
+	steam = 1
+}
+THING
+{
+	node = use_362_battery
+	kind = battery
+	label = Spare battery
+	room = supply
+}
+THING
+{
+	node = use_363_loose
+	kind = loose
+	label = Bucket
+	room = supply
+	sound = can
+	mass = 0.4
+	wear = 1
+}
+THING
+{
+	node = use_364_poke
+	kind = poke
+	label = Broom
+	room = supply
+	sound = wood
+}
+THING
+{
+	node = use_365_hinge
+	kind = hinge
+	label = Locker
+	room = supply
+	turn = 0,105,0
+	sound = metal
+}
+THING
+{
+	node = use_366_hinge
+	kind = hinge
+	label = Locker
+	room = supply
+	turn = 0,105,0
+	sound = metal
+}
+THING
+{
+	node = use_367_hinge
+	kind = hinge
+	label = Vent
+	room = supply
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_368_poster
+	kind = poster
+	label = Missing: Dres
+	room = supply
+	pic = poster_dres
+}
+THING
+{
+	node = use_369_ksppart
+	kind = ksppart
+	label = 
+	room = supply
+	part = GooExperiment
+	size = 0.26
+	sound = goo
+}
+THING
+{
+	node = use_370_ksppart
+	kind = ksppart
+	label = 
+	room = supply
+	part = batteryPack,batteryBankMini
+	size = 0.22
+	sound = metal
+}
+THING
+{
+	node = use_371_ksppart
+	kind = ksppart
+	label = 
+	room = supply
+	part = strutConnector
+	size = 0.16
+	sound = metal
+}
+THING
+{
+	node = use_372_poke
+	kind = poke
+	label = Ladder
+	room = supply
+	sound = wood
+}
+THING
+{
+	node = use_373_switch
+	kind = switch
+	label = Light switch
+	room = generator
+	room = generator
+}
+THING
+{
+	node = use_374_crank
+	kind = crank
+	label = Crank
+	room = generator
+}
+THING
+{
+	node = use_375_gauge
+	kind = gauge
+	label = Power
+	room = generator
+}
+THING
+{
+	node = use_376_spin
+	kind = spin
+	label = Warning light
+	room = generator
+	axis = 0,1,0
+	speed = 220
+	toggle = 1
+	on = night
+}
+THING
+{
+	node = use_377_breaker
+	kind = breaker
+	label = Stage breaker
+	room = generator
+	room = stage
+}
+THING
+{
+	node = use_378_breaker
+	kind = breaker
+	label = Dining area breaker
+	room = generator
+	room = dining
+}
+THING
+{
+	node = use_379_breaker
+	kind = breaker
+	label = Kitchen breaker
+	room = generator
+	room = kitchen
+}
+THING
+{
+	node = use_380_breaker
+	kind = breaker
+	label = Halls breaker
+	room = generator
+	room = halls
+}
+THING
+{
+	node = use_381_breaker
+	kind = breaker
+	label = Party room breaker
+	room = generator
+	room = party
+}
+THING
+{
+	node = use_382_breaker
+	kind = breaker
+	label = Arcade breaker
+	room = generator
+	room = arcade
+}
+THING
+{
+	node = use_383_poke
+	kind = poke
+	label = Barrel of fuel
+	room = generator
+	sound = barrel
+}
+THING
+{
+	node = use_384_poke
+	kind = poke
+	label = Barrel of fuel
+	room = generator
+	sound = barrel
+}
+THING
+{
+	node = use_385_poke
+	kind = poke
+	label = Barrel of fuel
+	room = generator
+	sound = barrel
+}
+THING
+{
+	node = use_386_valve
+	kind = valve
+	label = Valve
+	room = generator
+	steam = 1
+}
+THING
+{
+	node = use_387_valve
+	kind = valve
+	label = Valve
+	room = generator
+	steam = 1
+}
+THING
+{
+	node = use_388_hinge
+	kind = hinge
+	label = Toolbox
+	room = generator
+	turn = 105,0,0
+	sound = metal
+}
+THING
+{
+	node = use_389_loose
+	kind = loose
+	label = Hammer
+	room = generator
+	sound = metal
+	mass = 0.8
+}
+THING
+{
+	node = use_390_poster
+	kind = poster
+	label = Safety rules
+	room = generator
+	pic = poster_rules
+}
+THING
+{
+	node = use_391_hinge
+	kind = hinge
+	label = Vent
+	room = generator
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_392_ksppart
+	kind = ksppart
+	label = 
+	room = generator
+	part = rtg
+	size = 0.34
+	sound = metal
+}
+THING
+{
+	node = use_393_ksppart
+	kind = ksppart
+	label = 
+	room = generator
+	part = fuelTankSmallFlat,fuelTankSmall
+	size = 0.5
+	sound = barrel
+}
+THING
+{
+	node = use_394_ksppart
+	kind = ksppart
+	label = 
+	room = generator
+	part = batteryBank,batteryBankLarge
+	size = 0.36
+	sound = metal
+}
+THING
+{
+	node = use_395_poster
+	kind = poster
+	label = Kerbodyne
+	room = generator
+	pic = ag_kerbodyne
+}
+THING
+{
+	node = use_396_poster
+	kind = poster
+	label = Rockomax
+	room = generator
+	pic = ag_rockomax
+}
+THING
+{
+	node = use_397_read
+	kind = read
+	label = Generator manual
+	room = generator
+	title = Generator manual
+	line = 1. Turn the crank.
+	line = 2. Keep turning the crank.
+	line = 3. The crank is loud. They will hear it.
+	line = 4. Run.
+}
+THING
+{
+	node = use_398_shutter
+	kind = shutter
+	label = Shutter
+	room = kitchen
+	drop = 0.4
+}
+THING
+{
+	node = use_399_switch
+	kind = switch
+	label = Light switch
+	room = kitchen
+	room = kitchen
+}
+THING
+{
+	node = use_400_tap
+	kind = tap
+	label = Tap
+	room = kitchen
+	water = -0.05,0.045,-0.07,0.11
+}
+THING
+{
+	node = use_401_hinge
+	kind = hinge
+	label = Cupboard
+	room = kitchen
+	turn = 0,-100,0
+	sound = metal
+}
+THING
+{
+	node = use_402_hinge
+	kind = hinge
+	label = Cupboard
+	room = kitchen
+	turn = 0,-100,0
+	sound = metal
+}
+THING
+{
+	node = use_403_hinge
+	kind = hinge
+	label = Cupboard
+	room = kitchen
+	turn = 0,-100,0
+	sound = metal
+}
+THING
+{
+	node = use_404_hinge
+	kind = hinge
+	label = Oven
+	room = kitchen
+	turn = -88,0,0
+	sound = metal
+	glow = oven
+}
+THING
+{
+	node = use_405_burner
+	kind = burner
+	label = Burner
+	room = kitchen
+	fire = 0.04,0.066,0.112
+}
+THING
+{
+	node = use_406_burner
+	kind = burner
+	label = Burner
+	room = kitchen
+	fire = 0.14,0.066,0.112
+}
+THING
+{
+	node = use_407_burner
+	kind = burner
+	label = Burner
+	room = kitchen
+	fire = -0.14,0.066,0.302
+}
+THING
+{
+	node = use_408_burner
+	kind = burner
+	label = Burner
+	room = kitchen
+	fire = -0.04,0.066,0.302
+}
+THING
+{
+	node = use_409_loose
+	kind = loose
+	label = Pan
+	room = kitchen
+	sound = pan
+	mass = 0.6
+}
+THING
+{
+	node = use_410_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_411_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_412_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_413_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_414_loose
+	kind = loose
+	label = Pizza slice
+	room = kitchen
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_415_loose
+	kind = loose
+	label = Jeb plush
+	room = kitchen
+	sound = squeak
+	mass = 0.12
+	toy = face_jeb
+}
+THING
+{
+	node = use_416_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_417_hinge
+	kind = hinge
+	label = Fridge
+	room = kitchen
+	turn = 0,110,0
+	sound = fridge
+	glow = fridge
+}
+THING
+{
+	node = use_418_loose
+	kind = loose
+	label = Pizza box
+	room = kitchen
+	sound = box
+	mass = 0.25
+}
+THING
+{
+	node = use_419_loose
+	kind = loose
+	label = Pizza box
+	room = kitchen
+	sound = box
+	mass = 0.25
+}
+THING
+{
+	node = use_420_loose
+	kind = loose
+	label = Pizza box
+	room = kitchen
+	sound = box
+	mass = 0.25
+}
+THING
+{
+	node = use_421_loose
+	kind = loose
+	label = Pizza box
+	room = kitchen
+	sound = box
+	mass = 0.25
+}
+THING
+{
+	node = use_422_loose
+	kind = loose
+	label = Pizza
+	room = kitchen
+	sound = soft
+	mass = 0.4
+	food = pizza
+}
+THING
+{
+	node = use_423_loose
+	kind = loose
+	label = Rolling pin
+	room = kitchen
+	sound = wood
+	mass = 0.5
+	ball = 0.02
+}
+THING
+{
+	node = use_424_loose
+	kind = loose
+	label = Pizza slice
+	room = kitchen
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_425_poke
+	kind = poke
+	label = Pan
+	room = kitchen
+	sound = pan
+	swing = 1
+}
+THING
+{
+	node = use_426_poke
+	kind = poke
+	label = Pan
+	room = kitchen
+	sound = pan
+	swing = 1
+}
+THING
+{
+	node = use_427_poke
+	kind = poke
+	label = Pan
+	room = kitchen
+	sound = pan
+	swing = 1
+}
+THING
+{
+	node = use_428_poke
+	kind = poke
+	label = Pan
+	room = kitchen
+	sound = pan
+	swing = 1
+}
+THING
+{
+	node = use_429_poke
+	kind = poke
+	label = Pan
+	room = kitchen
+	sound = pan
+	swing = 1
+}
+THING
+{
+	node = use_430_microwave
+	kind = microwave
+	label = Microwave
+	room = kitchen
+}
+THING
+{
+	node = use_431_poke
+	kind = poke
+	label = Order up!
+	room = kitchen
+	sound = bell
+}
+THING
+{
+	node = use_432_loose
+	kind = loose
+	label = Plate
+	room = kitchen
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_433_loose
+	kind = loose
+	label = Pizza slice
+	room = kitchen
+	sound = soft
+	mass = 0.08
+	food = pizza
+}
+THING
+{
+	node = use_434_loose
+	kind = loose
+	label = Rocket Fuel Float
+	room = kitchen
+	sound = plastic
+	mass = 0.08
+	food = drink
+}
+THING
+{
+	node = use_435_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_436_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_437_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_438_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_439_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_440_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_441_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_442_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_443_loose
+	kind = loose
+	label = Plate
+	room = kitchen
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_444_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_445_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_446_loose
+	kind = loose
+	label = Plate
+	room = kitchen
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_447_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_448_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_449_loose
+	kind = loose
+	label = Plate
+	room = kitchen
+	sound = plate
+	mass = 0.15
+	breaks = 1
+}
+THING
+{
+	node = use_450_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_451_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_452_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_453_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_454_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_455_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_456_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_457_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_458_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_459_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_460_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_461_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_462_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_463_loose
+	kind = loose
+	label = Can of Rocket Fuel
+	room = kitchen
+	sound = can
+	mass = 0.1
+	food = drink
+}
+THING
+{
+	node = use_464_loose
+	kind = loose
+	label = Snacks
+	room = kitchen
+	sound = paper
+	mass = 0.05
+	food = snacks
+}
+THING
+{
+	node = use_465_hinge
+	kind = hinge
+	label = Trash can
+	room = kitchen
+	turn = -75,0,0
+	sound = metal
+}
+THING
+{
+	node = use_466_poster
+	kind = poster
+	label = Poster of Chica Jeb
+	room = kitchen
+	pic = poster_chica
+}
+THING
+{
+	node = use_467_poster
+	kind = poster
+	label = Moar boosters
+	room = kitchen
+	pic = poster_boosters
+}
+THING
+{
+	node = use_468_clock
+	kind = clock
+	label = Clock
+	room = kitchen
+}
+THING
+{
+	node = use_469_hinge
+	kind = hinge
+	label = Vent
+	room = kitchen
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_470_switch
+	kind = switch
+	label = Light switch
+	room = parts
+	room = parts
+}
+THING
+{
+	node = use_471_poke
+	kind = poke
+	label = Half a Jeb
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_472_head
+	kind = head
+	label = Bon Jeb's old head
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_473_head
+	kind = head
+	label = Spare head
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_474_loose
+	kind = loose
+	label = Servo
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_475_head
+	kind = head
+	label = Spare head
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_476_loose
+	kind = loose
+	label = Box
+	room = parts
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_477_head
+	kind = head
+	label = Spare head
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_478_loose
+	kind = loose
+	label = Hand
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_479_loose
+	kind = loose
+	label = Servo
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_480_loose
+	kind = loose
+	label = Box
+	room = parts
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_481_loose
+	kind = loose
+	label = Servo
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_482_loose
+	kind = loose
+	label = Hand
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_483_loose
+	kind = loose
+	label = Hand
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_484_head
+	kind = head
+	label = Spare head
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_485_loose
+	kind = loose
+	label = Hand
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_486_head
+	kind = head
+	label = Spare head
+	room = parts
+	sound = servo
+}
+THING
+{
+	node = use_487_loose
+	kind = loose
+	label = Box
+	room = parts
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_488_loose
+	kind = loose
+	label = Box
+	room = parts
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_489_loose
+	kind = loose
+	label = Servo
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_490_loose
+	kind = loose
+	label = Hand
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_491_loose
+	kind = loose
+	label = Box
+	room = parts
+	sound = box
+	mass = 0.4
+}
+THING
+{
+	node = use_492_loose
+	kind = loose
+	label = Hand
+	room = parts
+	sound = servo
+	mass = 0.3
+}
+THING
+{
+	node = use_493_ksppart
+	kind = ksppart
+	label = 
+	room = parts
+	part = liquidEngine3.v2,liquidEngine3
+	size = 0.56
+	sound = engine
+}
+THING
+{
+	node = use_494_ksppart
+	kind = ksppart
+	label = 
+	room = parts
+	part = solidBooster.sm.v2,solidBooster.sm,solidBooster.v2
+	size = 0.7
+	sound = engine
+}
+THING
+{
+	node = use_495_ksppart
+	kind = ksppart
+	label = 
+	room = parts
+	part = probeCoreSphere.v2,probeCoreSphere
+	size = 0.3
+	sound = metal
+}
+THING
+{
+	node = use_496_ksppart
+	kind = ksppart
+	label = 
+	room = parts
+	part = roverWheel1
+	size = 0.34
+	sound = metal
+}
+THING
+{
+	node = use_497_poster
+	kind = poster
+	label = Kerman's Junkyard
+	room = parts
+	pic = ag_junkyard
+}
+THING
+{
+	node = use_498_poster
+	kind = poster
+	label = Probodobodyne
+	room = parts
+	pic = ag_probo
+}
+THING
+{
+	node = use_499_glow
+	kind = glow
+	label = Radio
+	room = parts
+	glow = radio
+	music = radio
+}
+THING
+{
+	node = use_500_loose
+	kind = loose
+	label = Crate
+	room = parts
+	sound = wood
+	mass = 1.2
+}
+THING
+{
+	node = use_501_poster
+	kind = poster
+	label = Whiteboard
+	room = parts
+	pic = whiteboard
+}
+THING
+{
+	node = use_502_poster
+	kind = poster
+	label = Poster of the band
+	room = parts
+	pic = poster_show
+}
+THING
+{
+	node = use_503_poster
+	kind = poster
+	label = Drawing
+	room = parts
+	pic = draw6
+	creepy = 1
+}
+THING
+{
+	node = use_504_hinge
+	kind = hinge
+	label = Vent
+	room = parts
+	turn = 70,0,0
+	sound = metal
+}
+THING
+{
+	node = use_505_poke
+	kind = poke
+	label = Chain hoist
+	room = parts
+	sound = chain
+	swing = 1
+}
+THING
+{
+	node = use_506_read
+	kind = read
+	label = Service log
+	room = parts
+	title = Service log
+	line = Unit 1: smiles too much. Can't fix.
+	line = Unit 2: guitar is not removable any more.
+	line = Unit 3: ate the cupcake.
+	line = Unit 4: retired after the landing. Still in the cove.
+	line = Unit 5: we never built a unit 5.
+}
+THING
+{
+	node = use_507_door
+	kind = door
+	label = Backstage door
+	room = dining
+	turn = 0,100,0
+	sound = door
+}
+THING
+{
+	node = use_508_door
+	kind = door
+	label = Restroom door
+	room = dining
+	turn = 0,-100,0
+	sound = door
+}
+THING
+{
+	node = use_509_door
+	kind = door
+	label = Kitchen door
+	room = dining
+	turn = 0,-100,0
+	sound = door
+}
+THING
+{
+	node = use_510_door
+	kind = door
+	label = Supply closet door
+	room = west
+	turn = 0,-100,0
+	sound = door
+}
+THING
+{
+	node = use_511_door
+	kind = door
+	label = Generator room door
+	room = west
+	turn = 0,-100,0
+	sound = door
+}
+THING
+{
+	node = use_512_door
+	kind = door
+	label = Kitchen door
+	room = east
+	turn = 0,-100,0
+	sound = door
+}
+THING
+{
+	node = use_513_door
+	kind = door
+	label = Parts & Service door
+	room = east
+	turn = 0,-100,0
+	sound = door
+}
+THING
+{
+	node = use_514_eye
+	kind = eye
+	label = Camera 1A
+	room = dining
+	id = 1A
+}
+THING
+{
+	node = use_515_eye
+	kind = eye
+	label = Camera 1B
+	room = dining
+	id = 1B
+}
+THING
+{
+	node = use_516_eye
+	kind = eye
+	label = Camera 1C
+	room = dining
+	id = 1C
+}
+THING
+{
+	node = use_517_eye
+	kind = eye
+	label = Camera 2A
+	room = west
+	id = 2A
+}
+THING
+{
+	node = use_518_eye
+	kind = eye
+	label = Camera 2B
+	room = west
+	id = 2B
+}
+THING
+{
+	node = use_519_eye
+	kind = eye
+	label = Camera 3
+	room = supply
+	id = 3
+}
+THING
+{
+	node = use_520_eye
+	kind = eye
+	label = Camera 4A
+	room = east
+	id = 4A
+}
+THING
+{
+	node = use_521_eye
+	kind = eye
+	label = Camera 4B
+	room = east
+	id = 4B
+}
+THING
+{
+	node = use_522_eye
+	kind = eye
+	label = Camera 5
+	room = backstage
+	id = 5
+}
+THING
+{
+	node = use_523_eye
+	kind = eye
+	label = Camera 6
+	room = kitchen
+	id = 6
+}
+THING
+{
+	node = use_524_eye
+	kind = eye
+	label = Camera 7
+	room = restrooms
+	id = 7
+}
+THING
+{
+	node = use_525_eye
+	kind = eye
+	label = Camera 8
+	room = lobby
+	id = 8
+}
+THING
+{
+	node = use_526_eye
+	kind = eye
+	label = Camera 9
+	room = party
+	id = 9
+}
+THING
+{
+	node = use_527_eye
+	kind = eye
+	label = Camera 10
+	room = arcade
+	id = 10
+}
+THING
+{
+	node = use_528_eye
+	kind = eye
+	label = Camera 11
+	room = generator
+	id = 11
+}
+THING
+{
+	node = use_529_eye
+	kind = eye
+	label = Camera 12
+	room = parts
+	id = 12
+}
+THING
+{
+	node = use_530_eye
+	kind = eye
+	label = Camera 13
+	room = office
+	id = 13
+}
+FLOOR
+{
+	step = 0.1
+	wide = 120
+	deep = 110
+	corner = -6,-5.5
+	row = ########################################################################################################################
+	row = ########################################################################################################################
+	row = #########aaaaaaaaaaaaaaa#############aaaaaa###########aaaaaaaaaaa####aaaa####aaaaaa##################################a##
+	row = #########aaaaaaaaaaaaaaaa############aaaaaa###########aaaaaaaaaaaaaaaaaaa####aaaaaa#####################################
+	row = ########aaaaaaaaaaaaaaaaa############aaaaaa######a####aaaaaaaaaaaaaaaaaaa####aaaaaa#####################################
+	row = ########aaaaaaaaaaaaaaaaaaa##########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa#########aa##aaaaaaaaaaaaaaaa########
+	row = ######aaaaaaaaaaaaaaaaaaaaa##########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aa##aaaaaaaaa#######aaaaaa#######
+	row = ######aaaaaaaaaaaaaaaaaaaaa##########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaa#######aaaaaa#######
+	row = ##################aaaaaaaaa##########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaa#######aaaaaa#######
+	row = ##a###############aaaaaaaaaaaaaaa####aaaaaaa##aaaaaaaaaaaaaaaaaaaaaaaaaaaa##aaaaaaa####aaaaaaaaaaaaa#######aaaaa########
+	row = ##a################aaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaa#######aaaaa########
+	row = ##a################aaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#######aaaaaaaaaa#######aaaaa########
+	row = ##a################aaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#######aaaaaaaaaa#######aaaaa########
+	row = ##a################aaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#######aaaaaaaaaa#######aaaaaa#######
+	row = ##a###############aaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa#######aaaaaaaaaa#######aaaaaaaaaaa##
+	row = ##a###############aaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaa#######aaaaaaaaaaa##
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaa#######aaaaaaaa#####
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaa#######aaaaa########
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aa######################aa####aaaaaaaaaaaaaaaaaaaaaaa#######aaaaa########
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aa######################aa####aaaaaaaaaaaaaaaaaaaaaaa#######aaaaa########
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aa######################aa####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa########
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aa######################aa####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa########
+	row = #######aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##################################aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa#######
+	row = ##ssss#aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa##################################aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa#######
+	row = ##ssss#aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa##################################aaaaaa#####################################
+	row = ##ssss##aaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa##################################aaaaaa#####################################
+	row = ##ssss##aaaaaa####aaaaaaaaaaaaaaa####aaaaaa####aa######################aa####aaaaaa#####################################
+	row = #####################################aaaaaa####aa######################aa####aaaaaa#####################################
+	row = #####################################aaaaaa####aaa####################aaa####aaaaaa######################aaaaaaaaa######
+	row = #####################################aaaaaa####aaa####################aaa####aaaaaa######################aaaaaaaaa######
+	row = #####################################aaaaaa####aaa####################aaa####aaaaaa####a################aaaaaaaaaa######
+	row = #######aaa##rr########aaaa###########aaaaaa####aaa####################aaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = #######aaaa####aa####aaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = #######aaaaaaaaaaaaaaaaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaa#######aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = #######aaaaaaaaaaaaaaaaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaa#######aaaaaa####aaaaaaa############aaaaaaaa######
+	row = ######aaaaaaaaaaaaaaaaaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaa#######aaaaaa####aaaaaaa############aaaaaaaa######
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaa#######aaaaaa####aaaaaaa############aaaaaaaa######
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa########aaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaa############aaaaaaaa######
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaa##aaaaaaa########aaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaa############aaaaaaaa######
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaa############aaaaaaaa######
+	row = #######aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaa############aaaaaaaa######
+	row = #######aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaaaaaaaa####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = #######aaaaaaaaaaaaaaaaaaaaaaaaaaa##aaaaaaa########aaaaaaaaaaaaaaaaaaa#######aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa########aaaaaaaaaaaaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa########aaaaaaaaaaaaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaaa######
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa########aaaaaaaaaaaaaaaaaa########aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaa########
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa########aaaaaaaaaaaaaaaaaa########aaaaaa#######aaaaaaaaaaaaaaaaaaaaaa########
+	row = ##################a############ak####aaaaaa########aaaaaaaaaaaaaaaaaa########aaaaaa#######aaaaaaaaaaaaaaaaaaaaaa########
+	row = ################################a####aaaaaa#######aaaaaaaaaaaaaaaaaaaa#######aaaaaa#######aaaaaaaaaaa###################
+	row = ################################a####aaaaaa####aaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaa#######aaaaaaaaaaa###################
+	row = #####################################aaaaaa###########aaaaaaaaaaaa###########aaaaaa#######aaa###########################
+	row = #####################################aaaaaa###########aaaaaaaaaaaa###########aaaaaa######aaa############################
+	row = #####################################aaaaaa###########aaaaaaaaaaaa###########aaaaaa######aaa############################
+	row = #####################################aaaaaa###########aaaaaaaaaaaa###########aaaaaa#####aaaaa###########################
+	row = ##aaaaa#####aa###aa##########aaaaaaaaaaaaaaaaa#######aaaaaaaaaaaaaaa#######aaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaa##uu###
+	row = ##aaaaa#####aaaaaaa##########aaaaaaaaaaaaaaaaa######aaaaaaaaaaaaaaaa#######aaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaa##uu###
+	row = ##aaaaa#####aaaaaaaaaa#######aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaa##uu###
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaa#######
+	row = ##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#########aaaaaaaaaaaaaaaaaaaa#########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaaaa##aaaaaaaaaa##
+	row = ##aaaaaaaa#############aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaa#####aaaaaaaaa##
+	row = ##aaaaaaaa#############aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaaa##t##aaaaaaaaa##
+	row = ##aaaaaaaa################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaaa##t##aaaaaaaaa##
+	row = ##aaaaaaaa################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaaa#########aaaaa##
+	row = ##aaaaaaaa################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa###########aaaa##
+	row = ##########################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa###########aaaa##
+	row = ##########################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa###########aaaa##
+	row = ##########################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa#############aa##
+	row = ##########################aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa##############a##
+	row = ###qqq##aaaaaaaaaaaaaa####aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa###########tt#a##
+	row = ##qqqqq#ffffffffffnfaa####aaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaaa##############a##
+	row = ###qqq##ffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaa###############a##
+	row = #######fffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaa##tt########aaaaa##
+	row = ####afffffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaa##
+	row = ###aafffffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaa##
+	row = ###aafffffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = ###aafffffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = ###aafffffffffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = ###aaffff##fffffffffaaaaaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaaaaa##########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = ###aaff#####ffffffffaaaaaaaaaaaaaaaaaaaaa#########aaaaaaaaaaaaaaaaaaaa#########aaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = ##aaaf#######fffffffaaaaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaaaaaa########aaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaa##
+	row = ##aa#########fffffffaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaa#####
+	row = ##aa##########fffff##aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaa######
+	row = ##aa###########fff####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaa####yyy##
+	row = ##aaa##########ff#########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaa#vv#yyy##
+	row = ##aaaa#######aooa#########aaaaaaaaaaaaallllaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaa#vv######
+	row = ############################aaaa#######llll#############################################aaaa############################
+	row = ############################aaaa#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#######aaaa############################
+	row = ############################aaaa#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#######aaaa############################
+	row = ############################aaaa#######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#######aaaa############################
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaa####wwwwwwwwwwwwwwwwwwwww##wwwwwwwwwwwwwwwwwwwww####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaa#####wwwwwwwwwwwwwwwwwww####wwwwwwwwwwwwwwwwwww#####aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa###
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaa########wwwwwwwwwwwwwwww####wwwwwwwwwwwwwwww########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa###
+	row = ######aaaaaaaaaaaaaaaaaaaaaaaaaaaa########wwwwwwwwwwwwwwwww##wwwwwwwwwwwwwwwww########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa###
+	row = ##aaaaaaaaaaaaaaaaaa##########llll########wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa###
+	row = ##aaaaaaaaaaaaaaaaa############llllw######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa###
+	row = ##aaaaaaaaaaaaaaaaa############llllw######wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##
+	row = ##aaaaaaaaaaaaaaaaa############llllwwww##wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww##w####aaaaaaaaaaaaaaaaa##aaaaa###aaaaa##
+	row = ##aaaaaaaaaaaaaaaaa############llllwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww####aaaaaaaaaaaaaaaa###aaaaa###aaaaa##
+	row = ##aaaaaaaaaaaaaaaaa############lll####wwww##wwwwwwwwwwwwwwwwwww######wwwwwww##wwww####aaaaaaaaaaaaaaaa###aaaaa###aaaaa##
+	row = ##aaaaaaaaaaaaaaaaa############aaa####www####wwwwwwwwwwwwwwwww########wwwww####www####aaaaaaaaaaaaaaaa####aaaa###aaaaa##
+	row = ##############################aaaa####ww#####wwwwwwwwwwwwwwwww#########wwww#####ww####aaaa#######a######################
+	row = #######################aaaaaaaaaaa####ww#####wwwwwwwwwwwwwwwww#########wwww#####ww####aaaa#################uu#####uuu###
+	row = #######################aaaaaaaaaaa####www####wwwwwwwwwwwwwwwww########wwwww####www####aaaa##############################
+	row = ########################################################################################################################
+	row = ########################################################################################################################
+}
+LIGHT
+{
+	size = 2048
+	range = 2.5
+	texels = 52
+}
+SEATS
+{
+	seat = 0,0.055,-4.2
+	seat = 5.4936,0.05,1.8463
+	seat = 4.655,0.05,1.0695
+	seat = 4.4015,0.05,2.1842
+}
