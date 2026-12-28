@@ -16,28 +16,62 @@ namespace FiveNightsAtJeb
 			}
 		}
 
+		// FreeBuildIVA's builder is open
+		static System.Reflection.FieldInfo builder;
+		static bool isBuilderKnown;
+		public static bool IsBuilding
+		{
+			get
+			{
+				if (!isBuilderKnown)
+				{
+					isBuilderKnown = true;
+					foreach (AssemblyLoader.LoadedAssembly mod in AssemblyLoader.loadedAssemblies)
+					{
+						if (mod.name != "FreeBuildIVA") continue;
+						Type session = mod.assembly.GetType("FreeBuildIVA.Builder.Session") ?? mod.assembly.GetType("FreeBuildIVA.Session");
+						builder = session == null ? null : session.GetField("Current", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic);
+					}
+				}
+				return builder != null && builder.GetValue(null) as UnityEngine.Object != null;
+			}
+		}
+
 		public static bool IsFrozen; // while looking at the cameras or playing at a machine
 		static bool isHooked;
 
-		public static bool IsWalking { get { return HasFreeIva && Real.IsWalking; } }
-		public static void Hook() { if (HasFreeIva && !isHooked) { isHooked = true; Real.Hook(); } }
-		public static void PutAt(Vector3 position, Quaternion rotation) { if (IsWalking) Real.PutAt(position, rotation); }
-		public static bool GoOutside(InternalModel cabin) { return HasFreeIva && Real.GoOutside(cabin); }
-		public static void Sit() { if (IsWalking) Real.Sit(); }
-		public static Collider Body { get { return IsWalking ? Real.Body : null; } }
+		// Mono wants to know everything a method mentions before it runs it. So nothing here may mention Real without being kept apart like this, or the mod wouldn't start without FreeIva.
+		const System.Runtime.CompilerServices.MethodImplOptions Apart = System.Runtime.CompilerServices.MethodImplOptions.NoInlining;
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static bool RealIsWalking() { return Real.IsWalking; }
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static void RealHook() { Hooked.Hook(); }
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static void RealPutAt(Vector3 position, Quaternion rotation) { Real.PutAt(position, rotation); }
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static bool RealGoOutside(InternalModel cabin) { return Real.GoOutside(cabin); }
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static void RealSit() { Real.Sit(); }
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static Collider RealBody() { return Real.Body; }
+		[System.Runtime.CompilerServices.MethodImpl(Apart)] static void RealHelp(bool isShown) { Real.Help(isShown); }
+
+		public static bool IsWalking { get { return HasFreeIva && RealIsWalking(); } }
+		public static void Hook() { if (HasFreeIva && !isHooked) { isHooked = true; RealHook(); } }
+		public static void PutAt(Vector3 position, Quaternion rotation) { if (IsWalking) RealPutAt(position, rotation); }
+		public static bool GoOutside(InternalModel cabin) { return HasFreeIva && RealGoOutside(cabin); }
+		public static void Sit() { if (IsWalking) RealSit(); }
+		public static Collider Body { get { return IsWalking ? RealBody() : null; } }
 		// FreeIva's box with the walking keys lies right on top of the camera map
-		public static void Help(bool isShown) { if (HasFreeIva) Real.Help(isShown); }
+		public static void Help(bool isShown) { if (HasFreeIva) RealHelp(isShown); }
+
+		static class Hooked // the compiler keeps a field of a FreeIva type in here
+		{
+			public static void Hook()
+			{
+				FreeIva.KerbalIvaAddon.GetInput += delegate(ref FreeIva.KerbalIvaAddon.IVAInput input) { if (IsFrozen) input = new FreeIva.KerbalIvaAddon.IVAInput(); };
+			}
+		}
 
 		static class Real
 		{
 			static FreeIva.KerbalIvaAddon Me { get { return FreeIva.KerbalIvaAddon.Instance; } }
 			public static bool IsWalking { get { return Me != null && !Me.buckled && Me.KerbalIva != null; } }
 			public static Collider Body { get { return Me.KerbalIva.KerbalCollider; } }
-
-			public static void Hook()
-			{
-				FreeIva.KerbalIvaAddon.GetInput += delegate(ref FreeIva.KerbalIvaAddon.IVAInput input) { if (IsFrozen) input = new FreeIva.KerbalIvaAddon.IVAInput(); };
-			}
 
 			public static void PutAt(Vector3 position, Quaternion rotation)
 			{

@@ -121,8 +121,10 @@ namespace FiveNightsAtJeb
 		{
 			if (Current == this) Current = null;
 			if (!isReady) return;
-			Leave();
-			sun.Dispose();
+			if (sun != null) sun.Dispose(); // first of all: it listens to every camera
+			if (Things == null || Screens == null) return; // it never got ready
+			try { Leave(); }
+			catch (Exception error) { Boot.Complain("leaving the diner", error); }
 			foreach (Machine machine in machines.Values) machine.Leave();
 			foreach (Puppet puppet in Jebs) if (puppet != null) puppet.Destroy();
 			if (gene != null) Destroy(gene);
@@ -208,6 +210,7 @@ namespace FiveNightsAtJeb
 			Sounds.IsMuted = false;
 			panelLamp.enabled = true;
 			Lights.Keep(true);
+			if (neck == 0) { neck = InternalCamera.Instance.maxRot; InternalCamera.Instance.maxRot = Mathf.Max(neck, 140); } // the same buttons are a little behind it
 			Part.SetHighlight(false, true); // the mouse may still have been on the building
 			if (!IsNight) Say(Book != null && Book.Night > 1 ? "Welcome back. The time clock is in the security office." : "Jeb's Family Diner. The night shift starts at the time clock in the security office.", 7);
 		}
@@ -227,6 +230,8 @@ namespace FiveNightsAtJeb
 			if (lamp != null) lamp.enabled = false;
 			if (panelLamp != null) panelLamp.enabled = false;
 			guests.Leave();
+			if (neck != 0 && InternalCamera.Instance != null) InternalCamera.Instance.maxRot = neck;
+			neck = 0;
 		}
 
 		public void Say(string text, float seconds = 4) { Screens.Say(text, seconds); }
@@ -235,7 +240,8 @@ namespace FiveNightsAtJeb
 		const string locked = "FiveNightsAtJeb";
 		Thing target;
 		RaycastHit at;
-		float reach = 1.35f;
+		float reach { get { return Walker.IsWalking ? 1.35f : 1.9f; } } // from the chair to the buttons at the doors
+		float neck;
 
 		Ray Aim(Transform eye)
 		{
@@ -250,6 +256,7 @@ namespace FiveNightsAtJeb
 		{
 			target = null;
 			if (ending != null) { Screens.Hint(""); return; }
+			if (Walker.IsBuilding) { LowerCameras(); Screens.Hint(""); return; } // those clicks and keys are for the builder
 			if (Input.GetKeyDown(Settings.CameraKey) && !IsTyping) { if (Screens.IsUp) LowerCameras(); else if (IsAtDesk) RaiseCameras(); }
 			if (Screens.IsUp)
 			{

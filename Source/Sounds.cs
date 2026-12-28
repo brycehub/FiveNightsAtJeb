@@ -42,7 +42,8 @@ namespace FiveNightsAtJeb
 		// at: where in the building, or nowhere for what's inside your own head
 		public void Play(string name, Vector3? at = null, float volume = 1, float pitch = 1)
 		{
-			if (IsMuted) return;
+			if (IsMuted || holder == null) return;
+			if (name == "servo") name += Random.Range(1, 4);
 			AudioClip clip = Clip(name);
 			Voice voice = clip == null ? null : Free();
 			if (voice == null) return;
@@ -55,6 +56,7 @@ namespace FiveNightsAtJeb
 		// Ask again every frame; it fades away once nobody asks any more
 		public void Loop(string key, string name, Vector3? at, float volume, float pitch = 1)
 		{
+			if (holder == null) return;
 			Voice voice = null;
 			foreach (Voice other in voices) if (other.Loop == key) voice = other;
 			AudioClip clip = Clip(name);
@@ -74,7 +76,7 @@ namespace FiveNightsAtJeb
 			voice.Source.Play();
 		}
 
-		public void Stop(string key) { foreach (Voice voice in voices) if (voice.Loop == key) { voice.Source.Stop(); voice.Loop = null; } }
+		public void Stop(string key) { if (holder == null) return; foreach (Voice voice in voices) if (voice.Loop == key) { voice.Source.Stop(); voice.Loop = null; } }
 
 		void Place(Voice voice)
 		{
@@ -98,6 +100,7 @@ namespace FiveNightsAtJeb
 
 		public void Tick(Vector3 ear, Vector3 right, float dt)
 		{
+			if (holder == null) return;
 			this.ear = ear; this.right = right;
 			foreach (Voice voice in voices)
 			{
@@ -112,7 +115,7 @@ namespace FiveNightsAtJeb
 			}
 		}
 
-		public void Quiet() { foreach (Voice voice in voices) { voice.Source.Stop(); voice.Loop = null; } }
+		public void Quiet() { if (holder == null) return; foreach (Voice voice in voices) { voice.Source.Stop(); voice.Loop = null; } }
 		public void Destroy() { if (holder != null) Object.Destroy(holder); }
 	}
 }
