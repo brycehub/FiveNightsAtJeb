@@ -1,4 +1,3 @@
-// From FreeCrewIVA (same author, same licence)
 using System.Collections.Generic;
 using UnityEngine;
 
