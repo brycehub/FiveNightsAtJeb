@@ -94,6 +94,7 @@ namespace FiveNightsAtJeb
 			sun.Mine.Add(lamp);
 			Walker.Hook();
 			Things.Shutters(false);
+			OtherPosters(false);
 			DayJebs();
 			Boot.Log("the diner is open (" + (Time.realtimeSinceStartup - began).ToString("0.00") + " s, " + Things.All.Count + " things)");
 		}
@@ -419,8 +420,8 @@ namespace FiveNightsAtJeb
 				case "curtain": Sounds.Play("cloth", new Vector3(-3.6f, 0.6f, 2.65f), 0.8f); break;
 				case "inside": Sounds.Play("servo2", there, 0.35f); break;
 				case "saw": Sounds.Play("servo1", there, 1); Sounds.Play("itsme", there, 1); Say("RUN", 2); break;
-				case "golden": Sounds.Play("itsme", null, 0.8f); break;
-				case "goldengone": Watch.Lost = Mathf.Max(Watch.Lost, 0.5f); break;
+				case "golden": Sounds.Play("itsme", null, 0.8f); OtherPosters(true); break;
+				case "goldengone": OtherPosters(false); Watch.Lost = Mathf.Max(Watch.Lost, 0.5f); break;
 				case "dark": Sounds.Play("powerdown", null, 1); LowerCameras(); break;
 				case "light": Sounds.Play("powerup", null, 0.9f); break;
 				case "facegone": Sounds.Stop("musicbox"); break;
@@ -428,6 +429,9 @@ namespace FiveNightsAtJeb
 				case "won": Survive(); break;
 			}
 		}
+
+		// two posters have something behind them
+		void OtherPosters(bool isOther) { foreach (Thing thing in Things.All) if (thing.Kind == "poster" && thing.Get("swap") != null) { Transform other = thing.Part("other"); if (other != null) other.gameObject.SetActive(isOther); } }
 
 		readonly List<KeyValuePair<float, Action>> later = new List<KeyValuePair<float, Action>>();
 		void Later(float seconds, Action what) { later.Add(new KeyValuePair<float, Action>(Time.time + seconds, what)); }
@@ -528,6 +532,7 @@ namespace FiveNightsAtJeb
 			darkTitle = darkLine = "";
 			Things.TidyUp();
 			Things.Shutters(false);
+			OtherPosters(false);
 			DayJebs();
 			// back in the office, whatever happened
 			if (Walker.IsWalking) Walker.PutAt(root.TransformPoint(new Vector3(0.3f, 0.45f, -4.75f)), Quaternion.LookRotation(root.forward, root.up));
@@ -546,16 +551,21 @@ namespace FiveNightsAtJeb
 			Sounds.Play("alarm", null, 0.9f); Sounds.Play("engine", null, 0.8f);
 			if (Night != null) { Night.Write("The guard aborted"); Boot.Log("the guard aborted night " + Night.Number); EndNight(); Say("Abort! The shift doesn't count.", 5); }
 			shaken = 1.5f;
-			if (Walker.IsWalking) Later(1.2f, () => { if (!Walker.GoOutside(Cabin)) return; Later(0.6f, Launch); });
+			if (Walker.IsWalking) Later(1.2f, () => { if (Walker.GoOutside(Cabin)) StartCoroutine(Launch()); });
 			else Say("Abort! (You're still strapped in.)", 4);
 		}
 
 		// The seat goes up. There is no seat
-		void Launch()
+		System.Collections.IEnumerator Launch()
 		{
-			Vessel guard = FlightGlobals.ActiveVessel;
-			if (guard == null || !guard.isEVA || guard.rootPart == null || guard.rootPart.rb == null) return;
-			guard.rootPart.rb.velocity += (Vector3)guard.upAxis * 5 - Part.transform.right * 3;
+			for (float until = Time.time + 6; Time.time < until;)
+			{
+				yield return new WaitForFixedUpdate();
+				Vessel guard = FlightGlobals.ActiveVessel;
+				if (guard == null || !guard.isEVA || guard.packed || guard.rootPart == null || guard.rootPart.rb == null || guard.evaController == null || !guard.evaController.Ready) continue;
+				guard.rootPart.rb.velocity += (Vector3)guard.upAxis * 6 - Part.transform.right * 3;
+				yield break;
+			}
 		}
 
 		// ---- the Jebs, as you see them
@@ -622,7 +632,6 @@ namespace FiveNightsAtJeb
 			puppet.Play(new[] { "idle_b", "idle_d", "idle_a" }[i], 1);
 			puppet.Tilt = Mathf.Sin(beat) * 9; puppet.Lean = 4 + 4 * Mathf.Sin(beat * 2);
 			Transform body = puppet.Root;
-			float size = Puppet.Size;
 			if (i == (int)Who.Bon) puppet.Reach[1] = body.TransformPoint(new Vector3(0.05f, 0.25f + 0.04f * Mathf.Sin(beat * 4), 0.24f));
 			if (i == (int)Who.Jebby) { puppet.Reach[1] = body.TransformPoint(new Vector3(0.07f, 0.40f, 0.20f)); puppet.Jaw = 0.25f + 0.3f * Mathf.PerlinNoise(beat, 0); puppet.Reach[0] = body.TransformPoint(new Vector3(-0.28f, 0.34f + 0.05f * Mathf.Sin(beat), 0.12f)); }
 			if (i == (int)Who.Chica) { puppet.Reach[1] = body.TransformPoint(new Vector3(0.24f, 0.36f + 0.07f * Mathf.Sin(beat * 2), 0.14f)); puppet.Jaw = 0.18f * Mathf.PerlinNoise(beat * 1.3f, 4); }
