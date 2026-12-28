@@ -38,6 +38,7 @@ namespace FiveNightsAtJeb
 		}
 
 		public static bool IsFrozen; // while looking at the cameras or playing at a machine
+		public static bool MayGetUp, IsGettingUp; // but getting up from the chair puts the cameras away
 		static bool isHooked;
 
 		// Mono wants to know everything a method mentions before it runs it. So nothing here may mention Real without being kept apart like this, or the mod wouldn't start without FreeIva.
@@ -63,7 +64,7 @@ namespace FiveNightsAtJeb
 		{
 			public static void Hook()
 			{
-				FreeIva.KerbalIvaAddon.GetInput += delegate(ref FreeIva.KerbalIvaAddon.IVAInput input) { if (IsFrozen) input = new FreeIva.KerbalIvaAddon.IVAInput(); };
+				FreeIva.KerbalIvaAddon.GetInput += delegate(ref FreeIva.KerbalIvaAddon.IVAInput input) { if (!IsFrozen) return; bool isUp = MayGetUp && input.Unbuckle; input = new FreeIva.KerbalIvaAddon.IVAInput(); if (isUp) input.Unbuckle = IsGettingUp = true; };
 			}
 		}
 

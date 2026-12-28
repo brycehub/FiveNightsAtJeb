@@ -1,14 +1,14 @@
 using System;
 using UnityEngine;
 
-[assembly: KSPAssembly("FiveNightsAtJeb", 0, 1, 0)]
+[assembly: KSPAssembly("FiveNightsAtJeb", 0, 1, 1)]
 
 namespace FiveNightsAtJeb
 {
 	[KSPAddon(KSPAddon.Startup.MainMenu, true)]
 	public class Boot : MonoBehaviour
 	{
-		public const string Version = "0.1.0", Folder = "FiveNightsAtJeb/";
+		public const string Version = "0.1.1", Folder = "FiveNightsAtJeb/";
 
 		void Start()
 		{

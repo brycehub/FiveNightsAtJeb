@@ -23,6 +23,7 @@ namespace FiveNightsAtJeb
 		public int Bangs;
 		public float Lost; // since he last saw who he's after
 		public Vector2 LastSeen;
+		public bool WasWatched; // through a camera, a moment ago
 		public string Room;
 
 		public int Side { get { return Who == Who.Chica || Who == Who.Jebby ? 1 : 0; } } // which office door he takes
@@ -298,7 +299,9 @@ namespace FiveNightsAtJeb
 
 		void Think(Jeb jeb, float dt)
 		{
-			if (jeb.Spot != null && !jeb.IsMoving) jeb.Yaw = Mathf.MoveTowardsAngle(jeb.Yaw, jeb.Spot.Yaw, dt * 120);
+			bool isWatched = IsWatched(jeb);
+			if (jeb.Spot != null && !jeb.IsMoving) jeb.Yaw = isWatched && !jeb.WasWatched ? jeb.Spot.Yaw : Mathf.MoveTowardsAngle(jeb.Yaw, Facing(jeb), dt * 120);
+			jeb.WasWatched = isWatched;
 			jeb.Wait -= dt;
 			if (jeb.Wait > 0 || jeb.Doing == Doing.Walk || IsDark) return;
 			jeb.Wait = Interval(jeb);
@@ -312,8 +315,20 @@ namespace FiveNightsAtJeb
 			}
 			string room = Onward(jeb);
 			Stand spot = room == "door" ? Find(SideName(jeb.Side), "door", jeb) : Find(room, "any", jeb);
-			if (room == "west" || room == "east") spot = spot ?? Find(room, "corner", jeb);
+			if (room == "west" || room == "east")
+			{
+				if (jeb.Who != Who.Jebby && Any() < 0.5f) spot = Find(room, "window", jeb) ?? spot; // right outside the office, looking in
+				spot = spot ?? Find(room, "corner", jeb);
+			}
 			if (spot != null) GoTo(jeb, spot, jeb.Who == Who.Jebby ? 0.5f : 0.42f + 0.02f * Number);
+		}
+
+		// Into the camera when somebody looks through it. In the halls they'd rather look at the guard.
+		float Facing(Jeb jeb)
+		{
+			if (!IsInOffice || IsWatched(jeb) || jeb.Spot.Room != "west" && jeb.Spot.Room != "east") return jeb.Spot.Yaw;
+			Vector2 way = Player - jeb.At;
+			return Mathf.Atan2(way.x, way.y) * Mathf.Rad2Deg;
 		}
 
 		float Courtesy { get { return Mathf.Lerp(9, 4.2f, (Number - 1) / 5f); } } // how long they stand in an open door before they come in

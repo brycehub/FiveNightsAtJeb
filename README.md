@@ -17,9 +17,9 @@ By day:
 ## How to play
 
 1. Put **Jeb's Family Diner** (Utility tab) on the launch pad, or build it anywhere you like.
-2. Walk a kerbal in through the front door, or launch with somebody aboard and press C.
+2. Walk a kerbal in through the front door, or launch with somebody aboard and press C. Y gets you out of the chair (with FreeIva).
 3. Look around. Everything in the building does something when you click it.
-4. When you're ready, click the time clock in the security office. Your shift is from 12 AM to 6 AM, five nights.
+4. When you're ready, click the time clock in the security office, on the wall behind the guard's chair, or **Clock in** on the cameras (Q). Your shift is from 12 AM to 6 AM, five nights.
 
 The Jebs want into the office. You have two doors, two hall lights, seventeen security cameras and one battery. All of it uses Electric Charge, and when that's gone, so are you.
 
@@ -56,10 +56,11 @@ If it goes wrong, you get the flight log, and you can revert to launch.
 | A and D | next camera |
 | L | flashlight |
 | W A S D, Space | walking (FreeIva), and the arcade machines |
+| Y | get up from a chair, or sit down (FreeIva) |
 
 ## Dependencies
 
-- [FreeIva](https://github.com/FirstPersonKSP/FreeIva/releases) for walking around, and [ModuleManager](https://github.com/sarbian/ModuleManager). Without them you play from the guard's chair.
+- [FreeIva](https://github.com/FirstPersonKSP/FreeIva/releases) and [ModuleManager](https://github.com/sarbian/ModuleManager), both of them. **If one is missing nobody gets up**: you can play the nights from the guard's chair, but not walk around.
 
 They aren't in the download.
 

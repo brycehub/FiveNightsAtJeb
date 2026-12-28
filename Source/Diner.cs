@@ -150,6 +150,7 @@ namespace FiveNightsAtJeb
 				catch (Exception error) { isFailed = true; Boot.Complain("getting the diner ready", error); return; }
 			}
 			if (!isReady) return;
+			if (isInside) Eye = Local(InternalCamera.Instance.transform.position); // Enter wants to know which seat it is
 			if (isInside != wasInside) { wasInside = isInside; if (isInside) Enter(); else Leave(); }
 			if (!isInside) { Sounds.Tick(Eye, Vector3.right, Time.unscaledDeltaTime); Screens.Tick(0, Night, Watch, false, false, false); return; }
 			float dt = Time.deltaTime;
@@ -210,10 +211,27 @@ namespace FiveNightsAtJeb
 			Sounds.IsMuted = false;
 			panelLamp.enabled = true;
 			Lights.Keep(true);
-			if (neck == 0) { neck = InternalCamera.Instance.maxRot; InternalCamera.Instance.maxRot = Mathf.Max(neck, 140); } // the same buttons are a little behind it
+			if (neck == 0) { neck = InternalCamera.Instance.maxRot; InternalCamera.Instance.maxRot = Mathf.Max(neck, 165); } // the same buttons are a little behind it, and the time clock is right behind it
 			Part.SetHighlight(false, true); // the mouse may still have been on the building
-			if (!IsNight) Say(Book != null && Book.Night > 1 ? "Welcome back. The time clock is in the security office." : "Jeb's Family Diner. The night shift starts at the time clock in the security office.", 7);
+			if (IsNight) return;
+			bool isInChair = !Walker.IsWalking && Floor["office"].Has(new Vector2(Eye.x, Eye.z), 0.1f);
+			string hello = NextNight > 1 ? "Welcome back." : "Jeb's Family Diner.", where = isInChair ? " To start the night, clock in on the cameras [" + Settings.CameraKey + "], or at the time clock behind you." : NextNight > 1 ? " The time clock is in the security office." : " The night shift starts at the time clock in the security office.";
+			bool isStuck = Missing != null && !wasTold;
+			wasTold = true;
+			Say(hello + where + (isStuck ? "\n" + Missing : ""), isStuck ? 12 : 7);
 		}
+
+		// Why nobody can get up in here, or null. FreeIva.cfg makes FreeIva know this building, and that only counts with ModuleManager
+		string Missing
+		{
+			get
+			{
+				if (Part.Modules.Contains("ModuleFreeIva")) return null;
+				return Walker.HasFreeIva ? "Getting up and walking around needs ModuleManager, next to FreeIva." : "Getting up and walking around needs the mods FreeIva and ModuleManager.";
+			}
+		}
+		static bool wasTold;
+		public int NextNight { get { return Book == null ? 1 : Book.Night; } }
 
 		// Out of the cabin: everything waits
 		void Leave()
@@ -257,6 +275,8 @@ namespace FiveNightsAtJeb
 			target = null;
 			if (ending != null) { Screens.Hint(""); return; }
 			if (Walker.IsBuilding) { LowerCameras(); Screens.Hint(""); return; } // those clicks and keys are for the builder
+			if (Input.GetKeyDown(KeyCode.Y) && !IsTyping && Missing != null) Say(Missing); // FreeIva's key for it
+			if (Walker.IsGettingUp) { Walker.IsGettingUp = false; LowerCameras(); }
 			if (Input.GetKeyDown(Settings.CameraKey) && !IsTyping) { if (Screens.IsUp) LowerCameras(); else if (IsAtDesk) RaiseCameras(); }
 			if (Screens.IsUp)
 			{
@@ -291,7 +311,7 @@ namespace FiveNightsAtJeb
 		Material outline;
 		void Outline(Thing thing)
 		{
-			if (outline == null) { outline = new Material(Shader.Find("KSP/Particles/Additive") ?? Shader.Find("KSP/UnlitColor")); outline.SetColor("_TintColor", new Color(0.10f, 0.16f, 0.08f, 0.35f)); outline.mainTexture = Texture2D.whiteTexture; }
+			if (outline == null) { outline = new Material(Shader.Find("KSP/Particles/Additive") ?? Shader.Find("KSP/UnlitColor")); outline.SetColor("_TintColor", new Color(0.10f, 0.16f, 0.08f, 0.12f)); outline.mainTexture = Texture2D.whiteTexture; }
 			foreach (MeshFilter mesh in thing.Meshes) if (mesh != null && mesh.sharedMesh != null && mesh.gameObject.activeInHierarchy) for (int i = 0; i < mesh.sharedMesh.subMeshCount; ++i) Graphics.DrawMesh(mesh.sharedMesh, mesh.transform.localToWorldMatrix, outline, 16, InternalCamera.Instance.GetComponent<Camera>(), i, null, false, false, false);
 		}
 
@@ -327,7 +347,7 @@ namespace FiveNightsAtJeb
 			wasMouseGrabbed = CameraMouseLook.MouseLocked;
 			CameraMouseLook.SetMouseLook(false);
 			InputLockManager.SetControlLock(ControlTypes.CAMERACONTROLS | ControlTypes.THROTTLE | ControlTypes.PITCH | ControlTypes.YAW | ControlTypes.ROLL | ControlTypes.STAGING, locked);
-			Walker.IsFrozen = true;
+			Walker.IsFrozen = Walker.MayGetUp = true;
 			Things.Drop();
 			Sounds.Play("camup", null, 0.5f);
 			if (Night != null) Night.IsCameraUp = true;
@@ -338,7 +358,7 @@ namespace FiveNightsAtJeb
 			if (Screens == null || !Screens.IsUp) return;
 			Screens.IsUp = false;
 			InputLockManager.RemoveControlLock(locked);
-			Walker.IsFrozen = false;
+			Walker.IsFrozen = Walker.MayGetUp = false;
 			if (wasMouseGrabbed && CameraManager.Instance != null && CameraManager.Instance.currentCameraMode == CameraManager.CameraMode.IVA) CameraMouseLook.SetMouseLook(true);
 			Sounds.Play("camdown", null, 0.5f);
 			if (Night == null) return;
@@ -354,7 +374,7 @@ namespace FiveNightsAtJeb
 			{
 				case "monitor": RaiseCameras(); return;
 				case "timeclock":
-					if (Night == null) StartNight(Book == null ? 1 : Book.Night);
+					if (Night == null) StartNight(NextNight);
 					else { Sounds.Play("jammed", there, 0.5f); Say("Your shift ends at 6 AM."); }
 					return;
 				case "doorbutton": case "lightbutton": SideButton(thing.Kind == "doorbutton", thing.Get("side") == "west" ? 0 : 1, there); return;
@@ -409,6 +429,13 @@ namespace FiveNightsAtJeb
 		void Startle(int side) { foreach (Jeb jeb in Night.Jebs) if (jeb.Doing == Doing.Door && jeb.Side == side && !Night.IsShut[side]) { Sounds.Play("heart", null, 1, 1.3f); return; } }
 
 		// ---- the shift
+		// from the cameras: the same as the time clock
+		public void ClockIn()
+		{
+			LowerCameras();
+			if (Night == null && ending == null) StartNight(NextNight);
+		}
+
 		public void StartNight(int number)
 		{
 			StopPlaying();
@@ -714,11 +741,12 @@ namespace FiveNightsAtJeb
 			}
 			puppet.Tilt = Mathf.MoveTowards(puppet.Tilt, 0, dt * 60); puppet.Jaw = Mathf.MoveTowards(puppet.Jaw, 0, dt * 2);
 			puppet.Target = null;
+			bool isInHall = jeb.Room == "west" || jeb.Room == "east";
 			if (isMoving && jeb.Doing != Doing.Bang)
 			{
 				puppet.Stiff = jeb.Speed > 1 ? 16 : 9;
 				if (jeb.Speed > 1) { puppet.Play("wkC_run", 1.25f); puppet.Lean = 16; puppet.Jaw = 0.8f; puppet.Reach[1] = puppet.Root.TransformPoint(new Vector3(0.14f, 0.5f, 0.34f)); }
-				else { puppet.Play("wkC_forward", jeb.Speed / 0.62f); if (jeb.Doing == Doing.Chase) { puppet.Target = eye.position; puppet.Jaw = 0.55f; puppet.Lean = 10; puppet.Reach[0] = puppet.Root.TransformPoint(new Vector3(-0.16f, 0.42f, 0.36f)); puppet.Reach[1] = puppet.Root.TransformPoint(new Vector3(0.16f, 0.42f, 0.36f)); } }
+				else { puppet.Play("wkC_forward", jeb.Speed / 0.62f); if (isInHall && (eye.position - puppet.HeadAt).magnitude < 2.6f) puppet.Target = watcher; if (jeb.Doing == Doing.Chase) { puppet.Target = eye.position; puppet.Jaw = 0.55f; puppet.Lean = 10; puppet.Reach[0] = puppet.Root.TransformPoint(new Vector3(-0.16f, 0.42f, 0.36f)); puppet.Reach[1] = puppet.Root.TransformPoint(new Vector3(0.16f, 0.42f, 0.36f)); } }
 				return;
 			}
 			puppet.Stiff = 5;
@@ -742,7 +770,7 @@ namespace FiveNightsAtJeb
 				case "loom": puppet.Target = watcher; puppet.Lean = 20; puppet.Tilt = 20 * Mathf.Sign(slow - 0.5f); puppet.Jaw = 0.55f; break;
 				case "corner": puppet.Target = watcher; puppet.Lean = 16; puppet.Jaw = 0.9f * slow; if (UnityEngine.Random.value < 0.03f) puppet.Shake = 12; break;
 				case "cove": puppet.Target = watcher; puppet.Lean = 6 + 7 * jeb.Stage; puppet.Tilt = jeb.Stage * 9; puppet.Jaw = 0.3f * jeb.Stage; break;
-				default: puppet.Nod = 12; puppet.Tilt = 8; break;
+				default: if (isInHall) puppet.Target = watcher; else puppet.Nod = 12; puppet.Tilt = 8; break;
 			}
 		}
 
@@ -1015,6 +1043,6 @@ namespace FiveNightsAtJeb
 			if (guard != null) CameraManager.Instance.SetCameraIVA(guard, true);
 		}
 
-		public override string GetInfo() { return "Five nights. Two doors. One battery.\n\nWalk in through the front door, or launch with somebody aboard and press C."; }
+		public override string GetInfo() { return "Five nights. Two doors. One battery.\n\nWalk in through the front door, or launch with somebody aboard and press C. Getting up and walking around inside needs the mods FreeIva and ModuleManager."; }
 	}
 }

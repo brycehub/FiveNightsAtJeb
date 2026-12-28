@@ -99,6 +99,8 @@ namespace FiveNightsAtJeb
 		float up, sayUntil;
 		public bool IsUp;
 		public Action<int> Chosen = i => { };
+		readonly Button clockIn;
+		readonly TextMeshProUGUI clockInText;
 		static readonly Color green = new Color(0.45f, 1, 0.55f), panel = new Color(0.07f, 0.085f, 0.09f, 0.93f), edge = new Color(0.36f, 0.42f, 0.44f), dim = new Color(0.62f, 0.70f, 0.68f), amber = new Color(1, 0.78f, 0.3f);
 
 		public Screens(Diner diner, Floor floor, Texture view)
@@ -130,6 +132,8 @@ namespace FiveNightsAtJeb
 			for (int i = 0; i < 6; ++i) { use[i] = Block(tablet, "use" + i, green); use[i].rectTransform.Put(540 + i * 17, 52, 12, 18, 0, 0); }
 			mission = Text(tablet, "mission", 17, TextAlignmentOptions.Left, dim); mission.rectTransform.Put(670, 52, 230, 24, 0, 0);
 			Button down = Press(tablet, "Close", () => diner.LowerCameras()); ((RectTransform)down.transform).Put(-44, 52, 130, 32, 1, 0, 1, 0.5f);
+			clockIn = Press(tablet, "Clock in", () => diner.ClockIn()); ((RectTransform)clockIn.transform).Put(-186, 52, 210, 32, 1, 0, 1, 0.5f); // the time clock is behind the chair, and without FreeIva nobody gets up
+			clockInText = clockIn.GetComponentInChildren<TextMeshProUGUI>();
 
 			// the map
 			const float metre = 25;
@@ -296,6 +300,8 @@ namespace FiveNightsAtJeb
 				bar.rectTransform.sizeDelta = new Vector2(256 * left / 100, 14); bar.color = level; charge.text = percent;
 				for (int i = 0; i < 6; ++i) use[i].color = i < using_ ? (i < 2 ? green : i < 4 ? amber : new Color(1, 0.35f, 0.25f)) : new Color(0.12f, 0.15f, 0.13f);
 				mission.text = isNight ? (shift.Number > 5 ? "Overtime" : "Night " + shift.Number + " of 5") : "Off duty";
+				if (clockIn.gameObject.activeSelf == isNight) clockIn.gameObject.SetActive(!isNight);
+				if (!isNight && clockInText != null) clockInText.text = "Clock in: " + (diner.NextNight > 5 ? "overtime" : "night " + diner.NextNight);
 			}
 			if (!isNight) return;
 			hour.text = time; night.text = shift.Number > 5 ? "Overtime" : "Night " + shift.Number;
