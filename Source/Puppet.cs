@@ -258,6 +258,7 @@ namespace FiveNightsAtJeb
 			}
 		}
 
+		public List<Renderer> Skins { get { return renderers; } }
 		public Vector3 HeadAt { get { return head.position + Root.up * 0.2f * Root.lossyScale.y; } }
 		public Vector3 HandAt(int side) { return wrist[side].position; }
 

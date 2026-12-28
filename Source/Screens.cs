@@ -160,12 +160,12 @@ namespace FiveNightsAtJeb
 
 			// ---- while looking around
 			hud = Area(canvas.transform, "hud"); Stretch(hud, 0, 0, 0, 0);
-			hour = Text(hud, "hour", 34, TextAlignmentOptions.Right, Color.white); hour.rectTransform.Put(-26, -30, 260, 40, 1, 1, 1, 0.5f);
-			night = Text(hud, "night", 19, TextAlignmentOptions.Right, dim); night.rectTransform.Put(-26, -60, 300, 26, 1, 1, 1, 0.5f);
-			Image back2 = Block(hud, "bar back", new Color(0, 0, 0, 0.55f)); back2.rectTransform.Put(26, 34, 206, 18, 0, 0);
-			bar2 = Block(hud, "bar", new Color(0.35f, 0.85f, 0.4f)); bar2.rectTransform.Put(28, 34, 202, 14, 0, 0);
-			power = Text(hud, "power", 18, TextAlignmentOptions.Left, Color.white); power.rectTransform.Put(26, 60, 330, 24, 0, 0);
-			for (int i = 0; i < 6; ++i) { use2[i] = Block(hud, "use" + i, green); use2[i].rectTransform.Put(242 + i * 15, 34, 10, 18, 0, 0); }
+			hour = Text(hud, "hour", 34, TextAlignmentOptions.Right, Color.white); hour.rectTransform.Put(-62, -30, 260, 40, 1, 1, 1, 0.5f);
+			night = Text(hud, "night", 19, TextAlignmentOptions.Right, dim); night.rectTransform.Put(-62, -60, 300, 26, 1, 1, 1, 0.5f);
+			Image back2 = Block(hud, "bar back", new Color(0, 0, 0, 0.55f)); back2.rectTransform.Put(206, 26, 206, 18, 0, 0);
+			bar2 = Block(hud, "bar", new Color(0.35f, 0.85f, 0.4f)); bar2.rectTransform.Put(208, 26, 202, 14, 0, 0);
+			power = Text(hud, "power", 18, TextAlignmentOptions.Left, Color.white); power.rectTransform.Put(206, 52, 330, 24, 0, 0);
+			for (int i = 0; i < 6; ++i) { use2[i] = Block(hud, "use" + i, green); use2[i].rectTransform.Put(422 + i * 15, 26, 10, 18, 0, 0); }
 			hint = Text(canvas.transform, "hint", 20, TextAlignmentOptions.Center, Color.white); hint.rectTransform.Put(0, 96, 700, 30, 0.5f, 0, 0.5f, 0.5f);
 			says = Text(canvas.transform, "says", 23, TextAlignmentOptions.Center, amber); says.rectTransform.Put(0, 150, 900, 64, 0.5f, 0, 0.5f, 0.5f);
 
@@ -246,25 +246,27 @@ namespace FiveNightsAtJeb
 		}
 
 		// ---- what's shown
-		public void Say(string text, float seconds = 4) { says.text = text; sayUntil = Time.unscaledTime + seconds; }
-		public void Hint(string text) { if (hint.text != text) hint.text = text; }
+		public void Say(string text, float seconds = 4) { if (canvas == null) return; says.text = text; sayUntil = Time.unscaledTime + seconds; }
+		public void Hint(string text) { if (canvas == null) return; if (hint.text != text) hint.text = text; }
 		public bool IsReading { get { return note.gameObject.activeSelf; } }
-		public void Read(string title, string text) { note.gameObject.SetActive(title != null); if (title == null) return; noteTitle.text = title; noteText.text = text; }
+		public void Read(string title, string text) { if (canvas == null) return; note.gameObject.SetActive(title != null); if (title == null) return; noteTitle.text = title; noteText.text = text; }
 		public void Call(Texture gene, string text, float interference)
 		{
+			if (canvas == null) return;
 			if (call.gameObject.activeSelf != (text != null)) call.gameObject.SetActive(text != null);
 			if (text == null) return;
 			face.texture = gene; face.color = gene == null ? Color.black : Color.white;
 			callNoise.color = new Color(1, 1, 1, interference); callNoise.uvRect = new Rect(UnityEngine.Random.value, UnityEngine.Random.value, 0.5f, 0.5f);
 			if (callText.text != text) callText.text = text;
 		}
-		public void Fade(float darkness, string title = "", string line = "") { black.color = new Color(0, 0, 0, darkness); black.raycastTarget = darkness > 0.5f; big.text = title; small.text = line; float shown = Mathf.Clamp01(darkness * 1.4f); big.color = new Color(1, 1, 1, shown); small.color = new Color(dim.r, dim.g, dim.b, shown); }
-		public void Static(float strength) { death.color = new Color(1, 1, 1, strength); death.uvRect = new Rect(UnityEngine.Random.value, UnityEngine.Random.value, 3.5f, 2); }
+		public void Fade(float darkness, string title = "", string line = "") { if (canvas == null) return; black.color = new Color(0, 0, 0, darkness); black.raycastTarget = darkness > 0.5f; big.text = title; small.text = line; float shown = Mathf.Clamp01(darkness * 1.4f); big.color = new Color(1, 1, 1, shown); small.color = new Color(dim.r, dim.g, dim.b, shown); }
+		public void Static(float strength) { if (canvas == null) return; death.color = new Color(1, 1, 1, strength); death.uvRect = new Rect(UnityEngine.Random.value, UnityEngine.Random.value, 3.5f, 2); }
 
 		static string HourName(int hour) { return hour == 0 ? "12 AM" : hour + " AM"; }
 
-		public void Tick(float dt, Night shift, Watch watch, bool isShown, bool isTablet)
+		public void Tick(float dt, Night shift, Watch watch, bool isShown, bool isTablet, bool isOver)
 		{
+			if (canvas == null) return;
 			if (canvas.activeSelf != isShown) canvas.SetActive(isShown);
 			if (!isShown) return;
 			if (Time.unscaledTime > sayUntil && says.text.Length > 0) says.text = "";
@@ -273,7 +275,9 @@ namespace FiveNightsAtJeb
 			float slide = 1 - Mathf.SmoothStep(0, 1, up);
 			tablet.anchoredPosition = new Vector2(0, -760 * slide);
 			bool isNight = shift != null;
-			if (hud.gameObject.activeSelf != (isNight && up < 0.5f)) hud.gameObject.SetActive(isNight && up < 0.5f);
+			call.anchoredPosition = up > 0.5f ? new Vector2(46, -82) : new Vector2(26, -40); // below what is written at the top
+			bool isHud = isNight && up < 0.5f && !isOver;
+			if (hud.gameObject.activeSelf != isHud) hud.gameObject.SetActive(isHud);
 			float left = isNight ? shift.Power : 100;
 			int using_ = isNight ? shift.Usage : 1;
 			string percent = Mathf.CeilToInt(left) + "%", time = isNight ? HourName(shift.Hour) : "Day";
@@ -298,6 +302,17 @@ namespace FiveNightsAtJeb
 			power.text = "Electric Charge  " + percent;
 			bar2.rectTransform.sizeDelta = new Vector2(202 * left / 100, 14); bar2.color = level;
 			for (int i = 0; i < 6; ++i) use2[i].color = i < using_ ? (i < 2 ? green : i < 4 ? amber : new Color(1, 0.35f, 0.25f)) : new Color(0, 0, 0, 0.4f);
+		}
+
+		// What's drawn over everything would also cover KSP's windows. While one of those is open the black goes right behind them, still in front of the buttons.
+		public void LetDialogsIn(bool isIn)
+		{
+			if (canvas == null) return;
+			Canvas sheet = canvas.GetComponent<Canvas>();
+			KSP.UI.UIMasterController all = KSP.UI.UIMasterController.Instance;
+			if (isIn == (sheet.renderMode == RenderMode.ScreenSpaceCamera) || isIn && (all == null || all.uiCamera == null)) return;
+			if (isIn) { sheet.renderMode = RenderMode.ScreenSpaceCamera; sheet.worldCamera = all.uiCamera; sheet.planeDistance = 440; sheet.sortingLayerName = "ScreenMessages"; sheet.sortingOrder = 20; }
+			else { sheet.renderMode = RenderMode.ScreenSpaceOverlay; sheet.worldCamera = null; sheet.sortingLayerName = "Default"; sheet.sortingOrder = 20; }
 		}
 
 		public void Destroy() { if (canvas != null) UnityEngine.Object.Destroy(canvas); }

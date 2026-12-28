@@ -38,8 +38,10 @@ public class Mu
 	}
 	static List<List<Surf>> Split(List<Surf> all)
 	{
-		List<List<Surf>> parts = new List<List<Surf>>(); int count = 1 << 20;
-		foreach (Surf s in all) { if (s.Verts.Count == 0 || s.Look == "ghost") continue; if (count + s.Verts.Count > 64000) { parts.Add(new List<Surf>()); count = 0; } parts[parts.Count - 1].Add(s); count += s.Verts.Count; } return parts;
+		// one material for each mesh: that's all KSP's loader can do
+		List<List<Surf>> parts = new List<List<Surf>>();
+		foreach (IGrouping<string, Surf> look in all.Where(s => s.Verts.Count > 0 && s.Look != "ghost").GroupBy(s => s.Look)) { int count = 1 << 20; foreach (Surf s in look) { if (count + s.Verts.Count > 64000) { parts.Add(new List<Surf>()); count = 0; } parts[parts.Count - 1].Add(s); count += s.Verts.Count; } }
+		return parts;
 	}
 	void Mesh(List<Surf> surfs, Node node, bool isBaked)
 	{

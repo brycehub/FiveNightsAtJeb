@@ -41,6 +41,7 @@ namespace FiveNightsAtJeb
 		Transform root;
 		SunBlock sun;
 		Light lamp;
+		Light panelLamp;
 		bool isReady, wasInside, isFailed;
 
 		public bool IsNight { get { return Night != null; } }
@@ -62,7 +63,18 @@ namespace FiveNightsAtJeb
 			Diner diner = holder.AddComponent<Diner>();
 			diner.Cabin = cabin; diner.Part = part; diner.root = root; diner.Book = part.FindModuleImplementing<ModuleJebsDiner>();
 			diner.Down = -root.up;
+			foreach (AssemblyLoader.LoadedAssembly mod in AssemblyLoader.loadedAssemblies) if (mod.name == "FreeCrewIVA") { diner.KeepOffTheTable(); break; }
 			return diner;
+		}
+
+		// FreeCrewIVA lets people out of their chairs at the nearest free spot, and at the birthday table that's on the table. This tells it there's no room. Nothing bumps into it: FreeIva keeps the two layers apart.
+		public const string NoStand = "nobody stands here";
+		void KeepOffTheTable()
+		{
+			GameObject box = new GameObject(NoStand) { layer = 20 };
+			box.transform.SetParent(transform, false);
+			box.transform.localPosition = new Vector3(4.85f, 0.5f, 1.7f);
+			box.AddComponent<BoxCollider>().size = new Vector3(0.86f, 0.3f, 0.86f);
 		}
 
 		// Only once somebody goes in: until then the building costs nothing
@@ -83,7 +95,7 @@ namespace FiveNightsAtJeb
 			foreach (Material screen in Lights.GlowMaterials("monitor")) { screen.shader = Shader.Find("KSP/Unlit"); screen.mainTexture = Watch.Picture; screen.SetColor("_Color", Color.white); }
 			for (int i = 0; i < 5; ++i)
 			{
-				try { Jebs[i] = Puppet.Make((Who)i, transform); }
+				try { Jebs[i] = Puppet.Make((Who)i, transform); if (Jebs[i] != null) foreach (Renderer skin in Jebs[i].Skins) Lights.Simplify(skin); }
 				catch (Exception error) { Boot.Complain("making " + (Who)i, error); }
 			}
 			GameObject holder = new GameObject("lamp");
@@ -92,6 +104,12 @@ namespace FiveNightsAtJeb
 			lamp.type = LightType.Spot; lamp.range = 7; lamp.spotAngle = 62; lamp.intensity = 1.15f; lamp.color = new Color(1, 0.96f, 0.86f); lamp.cullingMask = 1 << 16 | 1 << 20; lamp.shadows = LightShadows.Soft; lamp.shadowStrength = 0.9f; lamp.shadowNearPlane = 0.1f; lamp.shadowBias = 0.02f; lamp.enabled = false;
 			sun = new SunBlock { IsInside = camera => Watch.Is(camera) || (wasInside && InternalCamera.Instance != null && camera.gameObject == InternalCamera.Instance.gameObject) };
 			sun.Mine.Add(lamp);
+			// the real instruments on the wall don't know our painted light
+			GameObject over = new GameObject("panel lamp");
+			over.transform.SetParent(transform, false); over.transform.localPosition = new Vector3(0.62f, 1.12f, -3.55f);
+			panelLamp = over.AddComponent<Light>();
+			panelLamp.type = LightType.Point; panelLamp.range = 1.1f; panelLamp.color = new Color(1, 0.95f, 0.85f); panelLamp.cullingMask = 1 << 20; panelLamp.shadows = LightShadows.None;
+			sun.Mine.Add(panelLamp);
 			Walker.Hook();
 			Things.Shutters(false);
 			OtherPosters(false);
@@ -131,7 +149,7 @@ namespace FiveNightsAtJeb
 			}
 			if (!isReady) return;
 			if (isInside != wasInside) { wasInside = isInside; if (isInside) Enter(); else Leave(); }
-			if (!isInside) { Sounds.Tick(Eye, Vector3.right, Time.unscaledDeltaTime); Screens.Tick(0, Night, Watch, false, false); return; }
+			if (!isInside) { Sounds.Tick(Eye, Vector3.right, Time.unscaledDeltaTime); Screens.Tick(0, Night, Watch, false, false, false); return; }
 			float dt = Time.deltaTime;
 			Transform eye = InternalCamera.Instance.transform;
 			Eye = Local(eye.position);
@@ -153,11 +171,15 @@ namespace FiveNightsAtJeb
 			float rate = isCameraUp ? Settings.CameraRate : Floor.RoomAt(new Vector2(Eye.x, Eye.z)) == Floor["office"] && !IsPowerOut ? 6 : 0;
 			Watch.Tick(dt, rate);
 			if (!isCameraUp && !IsPowerOut && Time.unscaledTime > nextIdle) { nextIdle = Time.unscaledTime + 7; Watch.Current = (Watch.Current + 1) % Plan.Get.Eyes.Count; } // the monitor on the desk goes round
-			Screens.Tick(Time.unscaledDeltaTime, Night, Watch, true, !FlightDriver.Pause);
+			Screens.Tick(Time.unscaledDeltaTime, Night, Watch, true, !FlightDriver.Pause, ending != null);
+			Walker.Help(Night == null && !Screens.IsUp);
+			guests.Tick(Part, root, Lights);
+			Lights.Keep(false);
 			Sounds.Speaker = isCameraUp ? Watch.Room : null;
 			Sounds.Tick(Eye, root.InverseTransformDirection(eye.right), Time.unscaledDeltaTime);
 		}
 		float nextIdle;
+		readonly Guests guests = new Guests();
 
 		void LateUpdate()
 		{
@@ -184,6 +206,9 @@ namespace FiveNightsAtJeb
 		{
 			Current = this;
 			Sounds.IsMuted = false;
+			panelLamp.enabled = true;
+			Lights.Keep(true);
+			Part.SetHighlight(false, true); // the mouse may still have been on the building
 			if (!IsNight) Say(Book != null && Book.Night > 1 ? "Welcome back. The time clock is in the security office." : "Jeb's Family Diner. The night shift starts at the time clock in the security office.", 7);
 		}
 
@@ -193,11 +218,15 @@ namespace FiveNightsAtJeb
 			if (Current == this) Current = null;
 			LowerCameras();
 			StopPlaying();
+			KspButtons(true);
+			Walker.Help(true);
 			Walker.IsFrozen = false;
 			InputLockManager.RemoveControlLock(locked);
-			if (Screens != null) { Screens.Read(null, null); Screens.Hint(""); Screens.Tick(0, Night, Watch, false, false); }
+			if (Screens != null) { Screens.Read(null, null); Screens.Hint(""); Screens.Tick(0, Night, Watch, false, false, false); }
 			if (Sounds != null) Sounds.Quiet();
 			if (lamp != null) lamp.enabled = false;
+			if (panelLamp != null) panelLamp.enabled = false;
+			guests.Leave();
 		}
 
 		public void Say(string text, float seconds = 4) { Screens.Say(text, seconds); }
@@ -467,6 +496,7 @@ namespace FiveNightsAtJeb
 		{
 			for (int i = later.Count - 1; i >= 0; --i) if (Time.time >= later[i].Key) { Action what = later[i].Value; later.RemoveAt(i); what(); }
 			if (dark > 0) dark = Mathf.Max(0, dark - dt * 0.42f);
+			KspButtons(ending == null || ending.Killer == null || ending.Step > 1);
 			if (ending == null) { Screens.Fade(Mathf.Clamp01(dark), darkTitle, darkLine); Screens.Static(0); return; }
 			ending.Time += dt;
 			float t = ending.Time;
@@ -476,18 +506,29 @@ namespace FiveNightsAtJeb
 				Screens.Static(t < 1.55f ? 0 : 1);
 				if (t > 1.55f && ending.Step == 0) { ending.Step = 1; Sounds.Play("static", null, 0.8f); }
 				if (t > 2.9f && ending.Step == 1) { ending.Step = 2; Sounds.Quiet(); Results(false); }
-				if (ending.Step == 2) { Screens.Static(0); Screens.Fade(1); }
+				if (ending.Step == 2) { Screens.Static(0); Screens.Fade(1); Screens.LetDialogsIn(true); }
 				return;
 			}
 			// 5 AM turns into 6 AM
-			Screens.Fade(Mathf.Clamp01(t * 1.5f), t < 2.2f ? "5:59 AM" : "6:00 AM", t < 5 ? "" : "Shift over");
-			if (t > 8.6f && ending.Step == 0) { ending.Step = 1; Results(true); }
+			Screens.Fade(Mathf.Clamp01(t * 1.5f), t > 8.6f ? "" : t < 2.2f ? "5:59 AM" : "6:00 AM", t < 5 || t > 8.6f ? "" : "Shift over");
+			if (t > 8.6f && ending.Step == 0) { ending.Step = 1; Screens.LetDialogsIn(true); Results(true); }
+		}
+
+		// nothing in front of his face
+		bool areButtonsHidden;
+		void KspButtons(bool areShown)
+		{
+			KSP.UI.UIMasterController all = KSP.UI.UIMasterController.Instance;
+			if (all == null || areShown != areButtonsHidden) return;
+			if (areShown) { areButtonsHidden = false; all.ShowUI(); }
+			else if (all.IsUIShowing) { areButtonsHidden = true; all.HideUI(); }
 		}
 
 		// KSP's own way of telling you how it went
 		void Results(bool isWon)
 		{
 			Night over = Night;
+			if (KSP.UI.UIMasterController.Instance != null && !KSP.UI.UIMasterController.Instance.IsUIShowing) KSP.UI.UIMasterController.Instance.ShowUI(); // or there'd be nothing to click on
 			int number = over.Number;
 			string outcome, title;
 			if (isWon)
@@ -496,8 +537,8 @@ namespace FiveNightsAtJeb
 				outcome = "The night guard was recovered at 100% of the original value.";
 				if (Book != null) Book.Survived(number);
 				Pay(number);
-				if (number == 5) outcome += "\n\nThat's all five nights. Wernher von Kerman would like his notes back, and Mortimer has signed your paycheck: \u221A120.";
-				else outcome += "\n\nPay: \u221A120.";
+				if (number == 5) outcome += "\n\nThat's all five nights. Wernher von Kerman would like his notes back, and Mortimer has signed your paycheck: 120 funds.";
+				else outcome += "\n\nPay: 120 funds.";
 			}
 			else { title = "Catastrophic Failure!"; outcome = "The night guard was destroyed by " + (over.Killer == null ? "the building" : over.Killer.Name) + "."; }
 			List<string> log = over.Log.Count > 14 ? over.Log.GetRange(over.Log.Count - 14, 14) : over.Log;
@@ -522,6 +563,8 @@ namespace FiveNightsAtJeb
 		void EndNight()
 		{
 			Night = null; ending = null;
+			KspButtons(true);
+			Screens.LetDialogsIn(false);
 			Walker.IsFrozen = false;
 			later.Clear();
 			Sounds.Quiet();
@@ -641,7 +684,7 @@ namespace FiveNightsAtJeb
 		{
 			bool isHere = jeb.Doing != Doing.Gone && !(jeb.Who == Who.Crash && jeb.Doing == Doing.Cove && jeb.Stage >= 3);
 			if (Night.IsDark && jeb.Who == Who.Jebby) isHere = Night.IsFaceThere;
-			if (ending != null && ending.Killer != jeb) isHere = false;
+			if (ending != null) isHere = ending.Killer == jeb;
 			puppet.Show(isHere);
 			if (!isHere) return;
 			Transform eye = InternalCamera.Instance.transform;
@@ -780,6 +823,7 @@ namespace FiveNightsAtJeb
 			else if (ending == null) Sounds.Loop("hum", "hum", null, 0.05f);
 			if (record >= 0) Record();
 			Lights.Tick(dt);
+			panelLamp.intensity = Night != null && Night.IsDark ? 0 : Mathf.Lerp(1.2f, 2.2f, Lights.Day);
 			transform.localScale = Vector3.one;
 			if (shaken > 0) InternalCamera.Instance.transform.localPosition += UnityEngine.Random.insideUnitSphere * 0.012f * Mathf.Clamp01(shaken);
 		}
@@ -827,7 +871,7 @@ namespace FiveNightsAtJeb
 			new[] { "You've made it further than most. Jebby himself gets going tonight. He only moves in the dark, and he laughs when he does.", "Right door. He doesn't move while you have him on camera. Wernher says that's impossible. Wernher also quit on Friday." },
 			new[] { "Hey. If you hear this, chances are you've had a bad night four. I know I have.", "I put more struts on my door. They're banging on it now.", "If the poster in the west hall ever changes, put the camera up. Do NOT look at what's in the room with you. Do n" },
 			new[] { ".beJ ma I .beJ ma I", "beJ lla era eW .ytrap eht ot emoC" },
-			new[] { "Overtime. Mortimer approved double pay, which is still \u221A120. No, there's no life insurance. Good luck, Commander." }
+			new[] { "Overtime. Mortimer approved double pay, which is still 120 funds. No, there's no life insurance. Good luck, Commander." }
 		};
 
 		float callIn = -1, callTime;

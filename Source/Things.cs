@@ -93,6 +93,7 @@ namespace FiveNightsAtJeb
 			GameObject copy = Effects.Part(thing.Get("part"), thing.Number("size", 0.3f), thing.Node, skins, out part);
 			if (copy == null) { thing.Label = "Dust"; return; }
 			thing.Label = KSP.Localization.Localizer.Format(part.title);
+			foreach (Renderer skin in skins) diner.Lights.Simplify(skin);
 			thing.Skins = skins.ToArray();
 			thing.Air = new MaterialPropertyBlock();
 			loose.Add(thing); // lit like something loose
@@ -141,6 +142,7 @@ namespace FiveNightsAtJeb
 
 		void Bumped(Thing thing, float hard)
 		{
+			if (diner == null || diner.Root == null || thing.Node == null) return; // on the way out
 			diner.Sounds.Play(thing.Sound ?? "wood", diner.Local(thing.Node.position), Mathf.Clamp01(hard * 0.3f), UnityEngine.Random.Range(0.92f, 1.08f));
 			if (thing.Get("breaks") == null || hard < 2.6f || thing == Held) return;
 			diner.Sounds.Play("shatter", diner.Local(thing.Node.position), 0.8f);
@@ -208,7 +210,7 @@ namespace FiveNightsAtJeb
 				Collider solid = hits[i].collider;
 				Thing thing;
 				bool isThing = byCollider.TryGetValue(solid, out thing);
-				if (hits[i].distance >= least || solid == me || (solid.isTrigger && !isThing) || (thing != null && thing == Held)) continue;
+				if (hits[i].distance >= least || solid == me || (solid.isTrigger && !isThing) || (thing != null && thing == Held) || solid.name == Diner.NoStand) continue;
 				least = hits[i].distance; best = hits[i];
 			}
 			if (least == float.MaxValue) return null;

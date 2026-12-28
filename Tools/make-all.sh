@@ -12,9 +12,9 @@ if want models; then
 	mcs -unsafe -optimize+ -nowarn:0219,0168,0162,0414 -out:"$W/maker.exe" Tools/Maker/*.cs
 	mono -O=all "$W/maker.exe" "$W/pictures" "$W/out" none $quick threads "${THREADS:-4}"
 	cp "$W"/out/{diner,diner-inside,jebs}.mu "$M/Models/"; cp "$W"/out/Data/* "$M/Data/"
-	# KSP reads .dds files from the bottom up
-	for f in "$W"/out/*.ppm; do convert "$f" -flip -define dds:compression=dxt1 -define dds:mipmaps=10 "$M/Models/$(basename "$f" .ppm).dds"; done
-	convert -size 32x32 xc:'rgba(200,225,235,0.35)' -define dds:compression=dxt5 -define dds:mipmaps=4 "$M/Models/glass.dds"
+	# KSP reads .dds files from the bottom up, and only with every smaller size down to 1x1 in them
+	for f in "$W"/out/*.ppm; do big=$(identify -format %w "$f"); n=0; while [ $((big >>= 1)) -gt 0 ]; do n=$((n + 1)); done; convert "$f" -flip -define dds:compression=dxt1 -define dds:mipmaps=$n "$M/Models/$(basename "$f" .ppm).dds"; done
+	convert -size 32x32 xc:'rgba(200,225,235,0.35)' -define dds:compression=dxt5 -define dds:mipmaps=5 "$M/Models/glass.dds"
 fi
 want sounds && Tools/Sounds/make-sounds.sh "$M/Sounds"
 rm -f Tools/Sounds/Synth.exe; du -sh "$M"/*

@@ -55,12 +55,42 @@ namespace FiveNightsAtJeb
 				Material[] shared = renderer.sharedMaterials;
 				bool isBaked = false;
 				for (int i = 0; i < shared.Length; ++i) { shared[i] = Own(shared[i]); if (shared[i] != null && shared[i].name.StartsWith("lit|")) isBaked = true; }
+				// Deferred hides what's behind a window with a second material. That's right for a view outside, but behind these two somebody may be standing.
+				if (IsOfficeGlass(renderer, shared)) shared = new[] { shared[0] };
 				renderer.sharedMaterials = shared;
+				kept.Add(new KeyValuePair<MeshRenderer, Material[]>(renderer, shared));
 				if (!isBaked) continue;
 				// its light is painted on: the world outside must not add any
 				renderer.lightProbeUsage = LightProbeUsage.CustomProvided;
 				renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
 				renderer.SetPropertyBlock(noAir);
+			}
+		}
+
+		static bool IsOfficeGlass(MeshRenderer renderer, Material[] all) { return all.Length > 1 && all[0] != null && renderer.name.StartsWith("room_office") && all[0].name.Contains("|glass"); }
+
+		// Now and then another mod gives the walls copies of their materials, and then the light switches would do nothing. A few are looked at every frame, all of them when somebody comes in.
+		readonly List<KeyValuePair<MeshRenderer, Material[]>> kept = new List<KeyValuePair<MeshRenderer, Material[]>>();
+		int next;
+		public void Keep(bool isAll)
+		{
+			for (int left = isAll ? kept.Count : Mathf.Min(12, kept.Count); left > 0; --left)
+			{
+				next = (next + 1) % kept.Count;
+				MeshRenderer renderer = kept[next].Key;
+				Material[] mine = kept[next].Value;
+				if (renderer == null || mine.Length == 0 || renderer.sharedMaterial == mine[0]) continue;
+				Material[] now = renderer.sharedMaterials;
+				bool isTaken = false;
+				for (int i = 0; i < now.Length; ++i)
+				{
+					if (now[i] == null) continue;
+					string name = now[i].name.Replace(" (Instance)", "");
+					foreach (Material one in mine) if (one != null && one != now[i] && one.name == name) { now[i] = one; isTaken = true; break; }
+				}
+				if (!isTaken) continue;
+				if (IsOfficeGlass(renderer, now)) now = new[] { now[0] };
+				renderer.sharedMaterials = now;
 			}
 		}
 
@@ -71,6 +101,8 @@ namespace FiveNightsAtJeb
 			if (own.TryGetValue(from, out mine)) return mine;
 			mine = new Material(from) { name = from.name.Replace(" (Instance)", "") };
 			own[from] = own[mine] = mine;
+			if (mine.name.EndsWith("|glass")) mine.renderQueue = 3100; // after everything, glowing eyes too: whatever is drawn after glass is gone behind it
+			Simplify(mine);
 			string[] words = mine.name.Split('|');
 			if (words.Length < 3) return mine;
 			if (words[0] == "lit")
@@ -88,6 +120,36 @@ namespace FiveNightsAtJeb
 				mine.SetColor(colour, shine.Colour);
 			}
 			return mine;
+		}
+
+		// Under the Deferred mod KSP's own shaders no longer know what light a single thing gets, and it'd be black in here. The plain ones, which every kerbal's face has, still do.
+		static void Simplify(Material material)
+		{
+			string name = material.shader.name;
+			if (!name.StartsWith("KSP/") && !name.StartsWith("Shaddy/")) return;
+			foreach (string other in new[] { "Alpha", "Unlit", "Particles", "InternalSpace", "FX" }) if (name.Contains(other)) return;
+			Shader plain = Shader.Find("Legacy Shaders/" + (name.Contains("Bumped") ? "Bumped Specular" : name.Contains("Specular") ? "Specular" : "Diffuse"));
+			if (plain != null) material.shader = plain;
+		}
+
+		// For things that came from elsewhere: a copy of the material where one is needed, or the same one
+		readonly Dictionary<Material, Material> simple = new Dictionary<Material, Material>();
+		public Material Simple(Material from)
+		{
+			if (from == null) return null;
+			Material mine;
+			if (simple.TryGetValue(from, out mine)) return mine;
+			mine = new Material(from) { name = from.name };
+			Simplify(mine);
+			if (mine.shader == from.shader) { UnityEngine.Object.Destroy(mine); mine = from; }
+			return simple[from] = mine;
+		}
+		public void Simplify(Renderer renderer)
+		{
+			Material[] all = renderer.sharedMaterials;
+			bool isNew = false;
+			for (int i = 0; i < all.Length; ++i) { Material plain = Simple(all[i]); if (plain != all[i]) { all[i] = plain; isNew = true; } }
+			if (isNew) renderer.sharedMaterials = all;
 		}
 
 		static Color Usual(string name)
@@ -198,7 +260,68 @@ namespace FiveNightsAtJeb
 		{
 			foreach (Material material in own.Values) if (material != null) UnityEngine.Object.Destroy(material);
 			own.Clear();
+			foreach (KeyValuePair<Material, Material> pair in simple) if (pair.Value != null && pair.Value != pair.Key) UnityEngine.Object.Destroy(pair.Value);
+			simple.Clear();
 		}
+	}
+
+	// The real crew sits in the same painted light. They're only guests here: when nobody looks they get their own looks back.
+	public class Guests
+	{
+		class Skin { public Renderer Renderer; public Material[] Before, Mine; public LightProbeUsage Usage; }
+		class Guest { public Kerbal Kerbal; public readonly List<Skin> Skins = new List<Skin>(); public readonly MaterialPropertyBlock Air = new MaterialPropertyBlock(); }
+		readonly List<Guest> all = new List<Guest>();
+		float lookAgain;
+
+		public void Tick(Part part, Transform building, Lights lights)
+		{
+			if (Time.unscaledTime > lookAgain)
+			{
+				lookAgain = Time.unscaledTime + 1;
+				foreach (ProtoCrewMember member in part.protoModuleCrew) if (member.KerbalRef != null) Welcome(member.KerbalRef, lights);
+			}
+			for (int i = all.Count - 1; i >= 0; --i)
+			{
+				Guest guest = all[i];
+				Vector3 at = guest.Kerbal == null ? Vector3.zero : building.InverseTransformPoint(guest.Kerbal.transform.position);
+				if (guest.Kerbal == null || guest.Kerbal.InPart != part || Mathf.Abs(at.x) > 6.4f || Mathf.Abs(at.z) > 5.9f || Mathf.Abs(at.y) > 2.5f) { GoodBye(guest); all.RemoveAt(i); continue; }
+				lights.Air(at + Vector3.up * 0.45f, building.rotation, guest.Air);
+				foreach (Skin skin in guest.Skins) if (skin.Renderer != null) skin.Renderer.SetPropertyBlock(guest.Air);
+			}
+		}
+
+		void Welcome(Kerbal kerbal, Lights lights)
+		{
+			Guest guest = all.Find(g => g.Kerbal == kerbal);
+			if (guest == null) all.Add(guest = new Guest { Kerbal = kerbal });
+			foreach (Renderer renderer in kerbal.GetComponentsInChildren<Renderer>(true))
+			{
+				if (!(renderer is SkinnedMeshRenderer) && !(renderer is MeshRenderer)) continue;
+				Skin skin = guest.Skins.Find(s => s.Renderer == renderer);
+				if (skin == null) guest.Skins.Add(skin = new Skin { Renderer = renderer, Usage = renderer.lightProbeUsage });
+				Material[] now = renderer.sharedMaterials;
+				if (skin.Mine != null && Same(now, skin.Mine)) continue;
+				skin.Before = now; // also when another mod has dressed him since
+				lights.Simplify(renderer);
+				skin.Mine = renderer.sharedMaterials;
+				renderer.lightProbeUsage = LightProbeUsage.CustomProvided;
+			}
+		}
+
+		static bool Same(Material[] a, Material[] b) { if (a.Length != b.Length) return false; for (int i = 0; i < a.Length; ++i) if (a[i] != b[i]) return false; return true; }
+
+		static void GoodBye(Guest guest)
+		{
+			foreach (Skin skin in guest.Skins)
+			{
+				if (skin.Renderer == null) continue;
+				if (Same(skin.Renderer.sharedMaterials, skin.Mine)) skin.Renderer.sharedMaterials = skin.Before;
+				skin.Renderer.lightProbeUsage = skin.Usage;
+				skin.Renderer.SetPropertyBlock(null);
+			}
+		}
+
+		public void Leave() { foreach (Guest guest in all) GoodBye(guest); all.Clear(); lookAgain = 0; }
 	}
 
 	// The sun and the ship's lamps shine through walls in cabins. In here they'd light up the night, so they're off while the inside is drawn.
