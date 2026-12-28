@@ -6,7 +6,9 @@ You play it from the inside, in first person.
 
 ![Bon Jeb in the left door of the security office, with the hall light on](docs/left-door.jpg)
 
-| By day | |
+By day:
+
+| | |
 |---|---|
 | ![Jeb's Family Diner on the launch pad](docs/diner.jpg) | ![The dining area, with the band on stage](docs/dining-area.jpg) |
 | ![The kitchen](docs/kitchen.jpg) | ![The party room, with a cake](docs/party-room.jpg) |
