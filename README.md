@@ -4,6 +4,14 @@ A family restaurant for Kerbal Space Program. By day there's pizza, an arcade an
 
 You play it from the inside, in first person.
 
+![Bon Jeb in the left door of the security office, with the hall light on](docs/left-door.jpg)
+
+| By day | |
+|---|---|
+| ![Jeb's Family Diner on the launch pad](docs/diner.jpg) | ![The dining area, with the band on stage](docs/dining-area.jpg) |
+| ![The kitchen](docs/kitchen.jpg) | ![The party room, with a cake](docs/party-room.jpg) |
+| ![Playing Mun Lander in the arcade](docs/mun-lander.jpg) | ![Spare heads backstage](docs/spare-heads.jpg) |
+
 ## How to play
 
 1. Put **Jeb's Family Diner** (Utility tab) on the launch pad, or build it anywhere you like.
@@ -13,11 +21,28 @@ You play it from the inside, in first person.
 
 The Jebs want into the office. You have two doors, two hall lights, seventeen security cameras and one battery. All of it uses Electric Charge, and when that's gone, so are you.
 
+![The security cameras: Bon Jeb is in the west hall](docs/cameras.jpg)
+
 - **Bon Jeb** comes to the left door, **Chica Jeb** to the right one. Check the lights.
 - **Captain Crashbeard** lives in Crash Cove. If nobody watches him, he runs.
 - **Jebby** only moves in the dark, and he laughs when he does.
 - There is no Golden Jeb.
 - You may leave the office. There's a crank in the generator room and a spare battery in the supply closet. If they see you out there, run.
+
+| | |
+|---|---|
+| ![Gene Kerman calls on the first night](docs/gene.jpg) | ![Chica Jeb looks in through the right window](docs/right-window.jpg) |
+
+The cameras see every room. These nine are without the static:
+
+![Nine rooms at night, with a Jeb in each of them](docs/rooms.jpg)
+
+<details>
+<summary>What happens when you're too late (spoiler, and he's close)</summary>
+
+![Captain Crashbeard's jumpscare](docs/too-late.jpg)
+
+</details>
 
 If it goes wrong, you get the flight log, and you can revert to launch.
 
